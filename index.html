@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Painel de Projetos | Construções</title>
+  <title>Estúdio de Construções | Painel de Projetos</title>
   <style>
     :root {
-      --bg: #171513;
-      --surface: #211e1b;
-      --surface-soft: #292521;
-      --border: #36312b;
-      --text: #f3ede4;
-      --muted: #b0a699;
-      --accent: #e8b35a;
-      --accent-soft: rgba(232, 179, 90, 0.14);
+      --bg: #161412;
+      --surface: #1f1c19;
+      --surface-soft: #27231f;
+      --border: #352f29;
+      --text: #f4efe6;
+      --muted: #b3a89a;
+      --accent: #e5b25d;
+      --accent-soft: rgba(229, 178, 93, 0.13);
       --green: #7bc496;
-      --green-soft: rgba(123, 196, 150, 0.14);
+      --green-soft: rgba(123, 196, 150, 0.13);
       --blue: #89b4e8;
-      --blue-soft: rgba(137, 180, 232, 0.14);
-      --radius: 18px;
+      --blue-soft: rgba(137, 180, 232, 0.13);
+      --radius: 16px;
     }
 
     * {
@@ -29,57 +29,70 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top, #241f19 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top, #231e18 0%, var(--bg) 52%);
       color: var(--text);
       min-height: 100vh;
-      line-height: 1.5;
-      padding: 24px 16px 48px;
+      line-height: 1.55;
+      padding: 28px 16px 52px;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
     }
 
     header {
-      text-align: center;
-      margin-bottom: 24px;
-      padding: 10px 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      margin-bottom: 18px;
     }
 
-    .badge-top {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(232, 179, 90, 0.3);
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .brand-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 5px 12px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(229, 178, 93, 0.28);
+      padding: 5px 11px;
       border-radius: 999px;
-      margin-bottom: 12px;
+    }
+
+    .update-pill {
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
     header h1 {
-      font-size: 1.9rem;
+      font-size: 1.85rem;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
     header p {
       color: var(--muted);
-      font-size: 0.98rem;
-      max-width: 580px;
-      margin: 0 auto;
+      font-size: 0.96rem;
+      max-width: 660px;
     }
 
     .stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .stat-card {
@@ -87,7 +100,6 @@
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 14px 12px;
-      text-align: center;
     }
 
     .stat-card .value {
@@ -102,11 +114,61 @@
       margin-top: 2px;
     }
 
+    .section-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .tier {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .tier-name {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .tier-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .controls-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
     .filters {
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 20px;
     }
 
     .filter-btn {
@@ -115,7 +177,7 @@
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 7px 14px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -125,7 +187,7 @@
     .filter-btn:hover {
       background: var(--accent-soft);
       color: var(--accent);
-      border-color: rgba(232, 179, 90, 0.45);
+      border-color: rgba(229, 178, 93, 0.45);
     }
 
     .projects {
@@ -137,8 +199,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      padding: 22px 20px;
     }
 
     .card-header {
@@ -146,17 +207,19 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
       flex-wrap: wrap;
     }
 
     .project-title {
-      font-size: 1.25rem;
+      font-size: 1.24rem;
       font-weight: 700;
     }
 
     .client {
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--muted);
       margin-top: 2px;
     }
@@ -178,7 +241,7 @@
     .status.aguardando {
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(232, 179, 90, 0.3);
+      border: 1px solid rgba(229, 178, 93, 0.3);
     }
 
     .status.concluido {
@@ -188,9 +251,10 @@
     }
 
     .next-step-box {
-      background: var(--accent-soft);
-      border: 1px solid rgba(232, 179, 90, 0.32);
-      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
       padding: 11px 14px;
       margin-bottom: 16px;
       font-size: 0.9rem;
@@ -199,11 +263,11 @@
     .next-step-label {
       font-size: 0.72rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       font-weight: 700;
       color: var(--accent);
       display: block;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .progress-wrap {
@@ -220,7 +284,7 @@
 
     .progress-bar {
       width: 100%;
-      height: 10px;
+      height: 9px;
       background: var(--surface-soft);
       border-radius: 999px;
       overflow: hidden;
@@ -229,9 +293,9 @@
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #d99d43, var(--accent));
+      background: linear-gradient(90deg, #d39940, var(--accent));
       border-radius: 999px;
-      transition: width 0.4s ease;
+      transition: width 0.35s ease;
     }
 
     .steps {
@@ -260,7 +324,7 @@
 
     .step.active {
       background: var(--accent-soft);
-      border-color: rgba(232, 179, 90, 0.45);
+      border-color: rgba(229, 178, 93, 0.45);
       color: var(--accent);
       font-weight: 600;
     }
@@ -274,7 +338,7 @@
     }
 
     .checklist-title {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--muted);
@@ -291,7 +355,7 @@
 
     .checklist li {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 8px;
     }
 
@@ -319,10 +383,10 @@
     }
 
     .info-label {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.04em;
       margin-bottom: 2px;
     }
 
@@ -333,10 +397,10 @@
     }
 
     .notes {
-      background: rgba(255, 255, 255, 0.02);
-      border-left: 3px solid var(--accent);
-      padding: 10px 12px;
-      border-radius: 0 10px 10px 0;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 11px 13px;
+      border-radius: 12px;
       font-size: 0.88rem;
       color: var(--muted);
       margin-bottom: 10px;
@@ -350,7 +414,7 @@
     .completion-rule {
       font-size: 0.84rem;
       color: var(--muted);
-      padding: 4px 2px;
+      padding: 2px 2px;
     }
 
     footer {
@@ -360,6 +424,12 @@
       margin-top: 32px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 720px) {
+      .tiers {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 600px) {
@@ -382,24 +452,36 @@
 <body>
   <div class="container">
     <header>
-      <span class="badge-top">Central de Obras</span>
-      <h1>Painel de Projetos</h1>
-      <p>Acompanhe o andamento, o próximo passo, o checklist e a previsão de conclusão de cada construção.</p>
+      <div class="topbar">
+        <span class="brand-tag" id="brand-name">Estúdio de Construções</span>
+        <span class="update-pill">Atualizado em <strong id="last-update"></strong></span>
+      </div>
+      <h1>Painel de Acompanhamento de Projetos</h1>
+      <p id="brand-subtitle">
+        Transparência em cada etapa: acompanhe status, próximos marcos, checklist de entrega, prazos e custos de materiais.
+      </p>
     </header>
 
     <section class="stats" id="stats"></section>
 
-    <div class="filters" id="filters">
-      <button class="filter-btn active" data-filter="todos">Todos</button>
-      <button class="filter-btn" data-filter="andamento">Em andamento</button>
-      <button class="filter-btn" data-filter="aguardando">Aguardando</button>
-      <button class="filter-btn" data-filter="concluido">Concluídos</button>
+    <section class="section-box">
+      <div class="section-title">Padrão de atendimento (Níveis 1 a 3)</div>
+      <div class="tiers" id="tiers"></div>
+    </section>
+
+    <div class="controls-row">
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-filter="todos">Todos</button>
+        <button class="filter-btn" data-filter="andamento">Em andamento</button>
+        <button class="filter-btn" data-filter="aguardando">Aguardando</button>
+        <button class="filter-btn" data-filter="concluido">Concluídos</button>
+      </div>
     </div>
 
     <main class="projects" id="projects"></main>
 
     <footer>
-      Atualizado em <span id="last-update"></span> • Dúvidas, confirmações ou ajustes? Chame no Discord.
+      <span id="footer-contact">Alinhamentos, confirmações e atualizações diretamente pelo Discord.</span>
     </footer>
   </div>
 
@@ -407,7 +489,26 @@
     // =====================================================
     // ✏️ ÁREA FÁCIL DE ATUALIZAR (edite só aqui!)
     // =====================================================
+    const NOME_ESTUDIO = "Estúdio de Construções";
+    const SUBTITULO_ESTUDIO =
+      "Transparência em cada etapa: acompanhe status, próximos marcos, checklist de entrega, prazos e custos de materiais.";
+    const TEXTO_RODAPE = "Alinhamentos, confirmações e atualizações diretamente pelo Discord.";
     const ULTIMA_ATUALIZACAO = "30/12/2026";
+
+    const NIVEIS_SERVICO = [
+      {
+        nome: "Nível 1 • Essencial",
+        descricao: "Estruturas diretas e funcionais com planejamento objetivo e entrega limpa."
+      },
+      {
+        nome: "Nível 2 • Estruturado",
+        descricao: "Projetos médios/grandes com divisão de ambientes, materiais detalhados e acompanhamento por etapas."
+      },
+      {
+        nome: "Nível 3 • Sob Medida",
+        descricao: "Bases temáticas complexas com schematic, detalhes arquitetônicos e conferência final."
+      }
+    ];
 
     const PROJETOS = [
       {
@@ -459,6 +560,20 @@
 
     const ETAPAS = ["Briefing", "Materiais", "Estrutura", "Acabamento", "Entrega"];
     let filtroAtivo = "todos";
+
+    function renderHeaderAndTiers() {
+      document.getElementById("brand-name").textContent = NOME_ESTUDIO;
+      document.getElementById("brand-subtitle").textContent = SUBTITULO_ESTUDIO;
+      document.getElementById("footer-contact").textContent = TEXTO_RODAPE;
+      document.getElementById("last-update").textContent = ULTIMA_ATUALIZACAO;
+
+      document.getElementById("tiers").innerHTML = NIVEIS_SERVICO.map(n => `
+        <div class="tier">
+          <div class="tier-name">${n.nome}</div>
+          <div class="tier-desc">${n.descricao}</div>
+        </div>
+      `).join("");
+    }
 
     function renderStats() {
       const total = PROJETOS.length;
@@ -583,7 +698,7 @@
       });
     });
 
-    document.getElementById("last-update").textContent = ULTIMA_ATUALIZACAO;
+    renderHeaderAndTiers();
     renderStats();
     renderProjects();
   </script>
