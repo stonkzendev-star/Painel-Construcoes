@@ -43,8 +43,8 @@
 
     header {
       text-align: center;
-      margin-bottom: 28px;
-      padding: 12px 0;
+      margin-bottom: 24px;
+      padding: 10px 0;
     }
 
     .badge-top {
@@ -71,7 +71,7 @@
     header p {
       color: var(--muted);
       font-size: 0.98rem;
-      max-width: 560px;
+      max-width: 580px;
       margin: 0 auto;
     }
 
@@ -79,7 +79,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
-      margin-bottom: 24px;
+      margin-bottom: 16px;
     }
 
     .stat-card {
@@ -102,6 +102,32 @@
       margin-top: 2px;
     }
 
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(232, 179, 90, 0.45);
+    }
+
     .projects {
       display: grid;
       gap: 18px;
@@ -113,12 +139,6 @@
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      border-color: rgba(232, 179, 90, 0.45);
-      transform: translateY(-2px);
     }
 
     .card-header {
@@ -167,6 +187,25 @@
       border: 1px solid rgba(123, 196, 150, 0.3);
     }
 
+    .next-step-box {
+      background: var(--accent-soft);
+      border: 1px solid rgba(232, 179, 90, 0.32);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+    }
+
+    .next-step-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 2px;
+    }
+
     .progress-wrap {
       margin-bottom: 16px;
     }
@@ -199,7 +238,7 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .step {
@@ -224,6 +263,45 @@
       border-color: rgba(232, 179, 90, 0.45);
       color: var(--accent);
       font-weight: 600;
+    }
+
+    .checklist-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .checklist-title {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.88rem;
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .check-done {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    .check-pending {
+      color: var(--muted);
     }
 
     .info-grid {
@@ -261,10 +339,18 @@
       border-radius: 0 10px 10px 0;
       font-size: 0.88rem;
       color: var(--muted);
+      margin-bottom: 10px;
     }
 
-    .notes strong {
+    .notes strong,
+    .completion-rule strong {
       color: var(--text);
+    }
+
+    .completion-rule {
+      font-size: 0.84rem;
+      color: var(--muted);
+      padding: 4px 2px;
     }
 
     footer {
@@ -298,14 +384,22 @@
     <header>
       <span class="badge-top">Central de Obras</span>
       <h1>Painel de Projetos</h1>
-      <p>Acompanhe o andamento, os prazos e as etapas de cada construção de forma simples, clara e organizada.</p>
+      <p>Acompanhe o andamento, o próximo passo, o checklist e a previsão de conclusão de cada construção.</p>
     </header>
 
     <section class="stats" id="stats"></section>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="todos">Todos</button>
+      <button class="filter-btn" data-filter="andamento">Em andamento</button>
+      <button class="filter-btn" data-filter="aguardando">Aguardando</button>
+      <button class="filter-btn" data-filter="concluido">Concluídos</button>
+    </div>
+
     <main class="projects" id="projects"></main>
 
     <footer>
-      Atualizado em <span id="last-update"></span> • Dúvidas ou ajustes? Chame no Discord.
+      Atualizado em <span id="last-update"></span> • Dúvidas, confirmações ou ajustes? Chame no Discord.
     </footer>
   </div>
 
@@ -323,10 +417,18 @@
         statusClasse: "andamento", // opcoes: andamento | aguardando | concluido
         progresso: 55,
         etapaAtual: 2, // 0=Briefing, 1=Materiais, 2=Estrutura, 3=Acabamento, 4=Entrega
+        proximoPasso: "Concluir o levantamento estrutural e avançar para acabamento interno e iluminação.",
+        checklist: [
+          { feito: true, texto: "Definição de dimensões e orçamento de materiais" },
+          { feito: true, texto: "Separação inicial de obsidianas e blocos base" },
+          { feito: false, texto: "Finalizar estrutura principal e iluminação com shroomlight" },
+          { feito: false, texto: "Acabamento de detalhes e entrega ao cliente" }
+        ],
         dimensoes: "69 × 43 × 69 blocos",
         prazo: "2 dias (29/12 a 30/12)",
         inicio: "29/12/26 às 17:00",
         custoMateriais: "R$ 405.206 (estimado)",
+        criterioConclusao: "Estrutura completa, iluminação/acabamento finalizados e validação final com o cliente.",
         observacoes:
           "Materiais principais calculados (concreto/lã, stone bricks e shroomlight). Obsidianas já disponíveis."
       },
@@ -337,17 +439,26 @@
         statusClasse: "aguardando",
         progresso: 20,
         etapaAtual: 0,
+        proximoPasso: "Confirmar a taxa de garantia (R$ 500k) ao logar para montar o schematic e iniciar a obra.",
+        checklist: [
+          { feito: true, texto: "Briefing inicial: paleta preto/amarelo/cinza e layout dos ambientes" },
+          { feito: false, texto: "Confirmação da taxa de garantia (R$ 500k)" },
+          { feito: false, texto: "Criação e aprovação do schematic 30×30×30" },
+          { feito: false, texto: "Construção da base, sala de 2 regears e detalhes do teto" }
+        ],
         dimensoes: "30 × 30 × 30 blocos (em análise)",
-        prazo: "A definir após schematic",
+        prazo: "A definir após aprovação do schematic",
         inicio: "Aguardando taxa de garantia",
         custoMateriais: "A calcular",
+        criterioConclusao: "Schematic aprovado, construção da base e salas concluídas e conferência final.",
         observacoes:
-          "Paleta preto, amarelo e cinza. Divisão com 2 quartos, centro grande para itens, sala de 2 regears, caminhos e espeleotemas no teto. Taxa de garantia (R$ 500k) pendente ao logar."
+          "Divisão planejada com 2 quartos, centro amplo para itens, sala de 2 regears, caminhos e espeleotemas no teto."
       }
     ];
     // =====================================================
 
     const ETAPAS = ["Briefing", "Materiais", "Estrutura", "Acabamento", "Entrega"];
+    let filtroAtivo = "todos";
 
     function renderStats() {
       const total = PROJETOS.length;
@@ -372,13 +483,33 @@
 
     function renderProjects() {
       const container = document.getElementById("projects");
-      container.innerHTML = PROJETOS.map(p => {
+      const lista = filtroAtivo === "todos"
+        ? PROJETOS
+        : PROJETOS.filter(p => p.statusClasse === filtroAtivo);
+
+      if (!lista.length) {
+        container.innerHTML = `
+          <div class="card">
+            <p style="color: var(--muted); text-align: center;">Nenhum projeto nessa categoria no momento.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = lista.map(p => {
         const stepsHtml = ETAPAS.map((etapa, idx) => {
           let cls = "step";
           if (idx < p.etapaAtual || p.statusClasse === "concluido") cls += " done";
           else if (idx === p.etapaAtual) cls += " active";
           return `<div class="${cls}">${etapa}</div>`;
         }).join("");
+
+        const checklistHtml = (p.checklist || []).map(item => `
+          <li>
+            <span class="${item.feito ? "check-done" : "check-pending"}">${item.feito ? "✓" : "○"}</span>
+            <span>${item.texto}</span>
+          </li>
+        `).join("");
 
         return `
           <article class="card">
@@ -388,6 +519,11 @@
                 <div class="client">Cliente: ${p.cliente}</div>
               </div>
               <span class="status ${p.statusClasse}">${p.statusTexto}</span>
+            </div>
+
+            <div class="next-step-box">
+              <span class="next-step-label">Próximo passo</span>
+              <span>${p.proximoPasso}</span>
             </div>
 
             <div class="progress-wrap">
@@ -401,6 +537,11 @@
             </div>
 
             <div class="steps">${stepsHtml}</div>
+
+            <div class="checklist-box">
+              <div class="checklist-title">Checklist de entregas</div>
+              <ul class="checklist">${checklistHtml}</ul>
+            </div>
 
             <div class="info-grid">
               <div class="info-item">
@@ -424,10 +565,23 @@
             <div class="notes">
               <strong>Notas:</strong> ${p.observacoes}
             </div>
+
+            <div class="completion-rule">
+              <strong>Critério de conclusão:</strong> ${p.criterioConclusao}
+            </div>
           </article>
         `;
       }).join("");
     }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        filtroAtivo = btn.dataset.filter;
+        renderProjects();
+      });
+    });
 
     document.getElementById("last-update").textContent = ULTIMA_ATUALIZACAO;
     renderStats();
