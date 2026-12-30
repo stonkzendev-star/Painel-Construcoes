@@ -578,15 +578,9 @@
   </div>
 
   <script>
-    // =====================================================
-    // ✏️ ÁREA FÁCIL DE ATUALIZAR (edite só aqui!)
-    // =====================================================
     const NOME_ESTUDIO = "Estúdio de Construções";
     const SUBTITULO_ESTUDIO =
       "Acompanhamento claro por etapa: veja o nível do projeto, status, próximo marco, checklist de entregas e previsão de conclusão.";
-    const CONTATO_DISCORD = "seu-usuario-discord"; // Ex.: seu nome de usuário no Discord (sem dados pessoais)
-    const GUIA_DISCORD =
-      "Chame em " + CONTATO_DISCORD + " ou acompanhe o canal/thread fixado do seu projeto para receber novidades apenas da sua obra.";
     const TEXTO_RODAPE = "Atualizações registradas por etapa no painel e alinhadas no canal oficial do Discord.";
     const ULTIMA_ATUALIZACAO = "30/12/2026";
 
@@ -611,9 +605,9 @@
         cliente: "Clã Fug",
         nivel: "Nível 2 • Estruturado",
         statusTexto: "Em andamento",
-        statusClasse: "andamento", // opcoes: andamento | aguardando | concluido
+        statusClasse: "andamento",
         progresso: 55,
-        etapaAtual: 2, // 0=Briefing, 1=Materiais, 2=Estrutura, 3=Acabamento, 4=Entrega
+        etapaAtual: 2,
         proximoPasso: "Concluir o levantamento estrutural e avançar para acabamento interno e iluminação.",
         checklist: [
           { feito: true, texto: "Definição de dimensões e lista de materiais" },
@@ -626,8 +620,7 @@
         inicio: "29/12/26 às 17:00",
         materiais: "Concreto/lã, stone bricks, shroomlight e obsidianas",
         criterioConclusao: "Estrutura completa, iluminação e acabamento finalizados e validação com o cliente.",
-        observacoes:
-          "Materiais principais mapeados e obsidianas já disponíveis para a execução."
+        observacoes: "Materiais principais mapeados e obsidianas já disponíveis para a execução."
       },
       {
         titulo: "Base do Estrelato (BatCaverna)",
@@ -649,11 +642,9 @@
         inicio: "Aguardando confirmação inicial",
         materiais: "A definir no schematic (paleta preto, amarelo e cinza)",
         criterioConclusao: "Schematic aprovado, construção da base e salas concluídas e conferência final.",
-        observacoes:
-          "Divisão planejada com 2 quartos, centro amplo para itens, sala de 2 regears, caminhos e espeleotemas no teto."
+        observacoes: "Divisão planejada com 2 quartos, centro amplo para itens, sala de 2 regears, caminhos e espeleotemas no teto."
       }
     ];
-    // =====================================================
 
     const ETAPAS = ["Briefing", "Materiais", "Estrutura", "Acabamento", "Entrega"];
     let filtroAtivo = "todos";
@@ -662,16 +653,14 @@
     function renderHeaderAndTiers() {
       document.getElementById("brand-name").textContent = NOME_ESTUDIO;
       document.getElementById("brand-subtitle").textContent = SUBTITULO_ESTUDIO;
-      document.getElementById("discord-guide").textContent = GUIA_DISCORD;
+      document.getElementById("discord-guide").textContent =
+        "Chame em " + CONTATO_DISCORD + " ou acompanhe o canal/thread fixado do seu projeto para receber novidades apenas da sua obra.";
       document.getElementById("footer-contact").textContent = TEXTO_RODAPE;
       document.getElementById("last-update").textContent = ULTIMA_ATUALIZACAO;
 
-      document.getElementById("tiers").innerHTML = NIVEIS_SERVICO.map(n => `
-        <div class="tier">
-          <div class="tier-name">${n.nome}</div>
-          <div class="tier-desc">${n.descricao}</div>
-        </div>
-      `).join("");
+      document.getElementById("tiers").innerHTML = NIVEIS_SERVICO.map(n =>
+        '<div class="tier"><div class="tier-name">' + n.nome + '</div><div class="tier-desc">' + n.descricao + "</div></div>"
+      ).join("");
     }
 
     function renderStats() {
@@ -679,20 +668,10 @@
       const andamento = PROJETOS.filter(p => p.statusClasse === "andamento").length;
       const aguardando = PROJETOS.filter(p => p.statusClasse === "aguardando").length;
 
-      document.getElementById("stats").innerHTML = `
-        <div class="stat-card">
-          <div class="value">${total}</div>
-          <div class="label">Projetos</div>
-        </div>
-        <div class="stat-card">
-          <div class="value">${andamento}</div>
-          <div class="label">Em andamento</div>
-        </div>
-        <div class="stat-card">
-          <div class="value">${aguardando}</div>
-          <div class="label">Aguardando</div>
-        </div>
-      `;
+      document.getElementById("stats").innerHTML =
+        '<div class="stat-card"><div class="value">' + total + '</div><div class="label">Projetos</div></div>' +
+        '<div class="stat-card"><div class="value">' + andamento + '</div><div class="label">Em andamento</div></div>' +
+        '<div class="stat-card"><div class="value">' + aguardando + '</div><div class="label">Aguardando</div></div>';
     }
 
     function renderProjects() {
@@ -710,11 +689,8 @@
       });
 
       if (!lista.length) {
-        container.innerHTML = `
-          <div class="card">
-            <p style="color: var(--muted); text-align: center;">Nenhum projeto encontrado para esse filtro ou busca.</p>
-          </div>
-        `;
+        container.innerHTML =
+          '<div class="card"><p style="color: var(--muted); text-align: center;">Nenhum projeto encontrado para esse filtro ou busca.</p></div>';
         return;
       }
 
@@ -723,21 +699,69 @@
           let cls = "step";
           if (idx < p.etapaAtual || p.statusClasse === "concluido") cls += " done";
           else if (idx === p.etapaAtual) cls += " active";
-          return `<div class="${cls}">${etapa}</div>`;
+          return '<div class="' + cls + '">' + etapa + "</div>";
         }).join("");
 
-        const checklistHtml = (p.checklist || []).map(item => `
-          <li>
-            <span class="${item.feito ? "check-done" : "check-pending"}">${item.feito ? "✓" : "○"}</span>
-            <span>${item.texto}</span>
-          </li>
-        `).join("");
+        const checklistHtml = (p.checklist || []).map(item =>
+          '<li><span class="' + (item.feito ? "check-done" : "check-pending") + '">' + (item.feito ? "✓" : "○") + "</span><span>" + item.texto + "</span></li>"
+        ).join("");
 
-        return `
-          <article class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="project-title">${p.titulo}</h2>
-                <div class="client">Cliente: ${p.cliente}</div>
-              </div>
-              <div class="
+        return (
+          '<article class="card">' +
+            '<div class="card-header">' +
+              '<div><h2 class="project-title">' + p.titulo + '</h2><div class="client">Cliente: ' + p.cliente + "</div></div>" +
+              '<div class="badges"><span class="level-badge">' + (p.nivel || "Nível 1") + '</span><span class="status ' + p.statusClasse + '">' + p.statusTexto + "</span></div>" +
+            "</div>" +
+            '<div class="next-step-box"><span class="next-step-label">Próximo passo</span><span>' + p.proximoPasso + "</span></div>" +
+            '<div class="progress-wrap"><div class="progress-top"><span>Progresso geral</span><strong>' + p.progresso + '%</strong></div><div class="progress-bar"><div class="progress-fill" style="width: ' + p.progresso + '%"></div></div></div>' +
+            '<div class="steps">' + stepsHtml + "</div>" +
+            '<div class="checklist-box">tle">Checklist de entregas</div><ul class="checklist">' + checklistHtml + "</ul></div>" +
+            '<div class="info-grid">' +
+              '<div class="info-item"><div class="info-label">Dimensões</div><div class="info-value">' + p.dimensoes + "</div></div>" +
+              '<div class="info-item"><div class="info-label">Prazo esperado</div><div class="info-value">' + p.prazo + "</div></div>" +
+              '<div class="info-item"><div class="info-label">Início</div><div class="info-value">' + p.inicio + "</div></div>" +
+              '<div class="info-item"><div class="info-label">Materiais</div><div class="info-value">' + p.materiais + "</div></div>" +
+            "</div>" +
+            '<div class="notes"><strong>Notas:</strong> ' + p.observacoes + "</div>" +
+            '<div class="completion-rule"><strong>Critério de conclusão:</strong> ' + p.criterioConclusao + "</div>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        filtroAtivo = btn.dataset.filter;
+        renderProjects();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      termoBusca = e.target.value;
+      renderProjects();
+    });
+
+    renderHeaderAndTiers();
+    renderStats();
+    renderProjects();
+
+    const CONTATO_DISCORD = "seu-usuario-discord";
+
+    const copyDiscordBtn = document.getElementById("copy-discord-btn");
+    copyDiscordBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(CONTATO_DISCORD);
+        const original = copyDiscordBtn.textContent;
+        copyDiscordBtn.textContent = "Contato copiado!";
+        setTimeout(() => { copyDiscordBtn.textContent = original; }, 1800);
+      } catch {
+        const original = copyDiscordBtn.textContent;
+        copyDiscordBtn.textContent = CONTATO_DISCORD;
+        setTimeout(() => { copyDiscordBtn.textContent = original; }, 2200);
+      }
+    });
+  </script>
+</body>
+</html>
