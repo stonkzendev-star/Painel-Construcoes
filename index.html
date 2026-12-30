@@ -33,11 +33,11 @@
       color: var(--text);
       min-height: 100vh;
       line-height: 1.55;
-      padding: 28px 16px 52px;
+      padding: 28px 16px 56px;
     }
 
     .container {
-      max-width: 940px;
+      max-width: 960px;
       margin: 0 auto;
     }
 
@@ -45,7 +45,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px 20px;
+      padding: 24px 22px;
       margin-bottom: 18px;
       position: relative;
       overflow: hidden;
@@ -83,12 +83,12 @@
     }
 
     .update-pill {
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
     header h1 {
-      font-size: 1.85rem;
+      font-size: 1.9rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       margin-bottom: 6px;
@@ -97,7 +97,29 @@
     header p {
       color: var(--muted);
       font-size: 0.96rem;
-      max-width: 660px;
+      max-width: 680px;
+      margin-bottom: 16px;
+    }
+
+    .discord-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .discord-info {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .discord-info strong {
+      color: var(--text);
     }
 
     .stats {
@@ -183,8 +205,23 @@
       flex-wrap: wrap;
     }
 
+    .search-input {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.84rem;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
     .filter-btn,
-    .copy-btn {
+    .action-btn {
       background: var(--surface);
       color: var(--muted);
       border: 1px solid var(--border);
@@ -203,12 +240,12 @@
       border-color: rgba(122, 168, 230, 0.45);
     }
 
-    .copy-btn {
+    .action-btn {
       color: var(--sand);
       border-color: rgba(216, 199, 168, 0.3);
     }
 
-    .copy-btn:hover {
+    .action-btn:hover {
       background: var(--sand-soft);
     }
 
@@ -469,6 +506,9 @@
       .tiers {
         grid-template-columns: 1fr;
       }
+      .search-input {
+        width: 100%;
+      }
     }
 
     @media (max-width: 600px) {
@@ -497,8 +537,14 @@
       </div>
       <h1>Painel de Acompanhamento de Projetos</h1>
       <p id="brand-subtitle">
-        Transparência em cada etapa: acompanhe nível do projeto, status, próximos marcos, checklist e previsão de entrega.
+        Acompanhamento claro por etapa: veja o nível do projeto, status, próximo marco, checklist de entregas e previsão de conclusão.
       </p>
+      <div class="discord-bar">
+        <div class="discord-info">
+          <strong>Acompanhamento no Discord:</strong> <span id="discord-guide"></span>
+        </div>
+        <button class="action-btn" id="copy-discord-btn" type="button">Copiar contato Discord</button>
+      </div>
     </header>
 
     <section class="stats" id="stats"></section>
@@ -515,13 +561,19 @@
         <button class="filter-btn" data-filter="aguardando">Aguardando</button>
         <button class="filter-btn" data-filter="concluido">Concluídos</button>
       </div>
-      <button class="copy-btn" id="copy-link-btn" type="button">Copiar link do painel</button>
+      <input
+        class="search-input"
+        id="search-input"
+        type="search"
+        placeholder="Buscar por projeto ou cliente..."
+        aria-label="Buscar por projeto ou cliente"
+      />
     </div>
 
     <main class="projects" id="projects"></main>
 
     <footer>
-      <span id="footer-contact">Alinhamentos, confirmações e atualizações diretamente pelo Discord.</span>
+      <span id="footer-contact">Atualizações registradas por etapa no painel e alinhadas no canal oficial do Discord.</span>
     </footer>
   </div>
 
@@ -531,8 +583,11 @@
     // =====================================================
     const NOME_ESTUDIO = "Estúdio de Construções";
     const SUBTITULO_ESTUDIO =
-      "Transparência em cada etapa: acompanhe nível do projeto, status, próximos marcos, checklist e previsão de entrega.";
-    const TEXTO_RODAPE = "Alinhamentos, confirmações e atualizações diretamente pelo Discord.";
+      "Acompanhamento claro por etapa: veja o nível do projeto, status, próximo marco, checklist de entregas e previsão de conclusão.";
+    const CONTATO_DISCORD = "seu-usuario-discord"; // Ex.: seu nome de usuário no Discord (sem dados pessoais)
+    const GUIA_DISCORD =
+      "Chame em " + CONTATO_DISCORD + " ou acompanhe o canal/thread fixado do seu projeto para receber novidades apenas da sua obra.";
+    const TEXTO_RODAPE = "Atualizações registradas por etapa no painel e alinhadas no canal oficial do Discord.";
     const ULTIMA_ATUALIZACAO = "30/12/2026";
 
     const NIVEIS_SERVICO = [
@@ -542,7 +597,7 @@
       },
       {
         nome: "Nível 2 • Estruturado",
-        descricao: "Projetos amplos com divisão de espaços, estimativa de materiais e acompanhamento por etapas."
+        descricao: "Projetos amplos com divisão de espaços, lista de materiais e acompanhamento por etapas."
       },
       {
         nome: "Nível 3 • Sob Medida",
@@ -561,7 +616,7 @@
         etapaAtual: 2, // 0=Briefing, 1=Materiais, 2=Estrutura, 3=Acabamento, 4=Entrega
         proximoPasso: "Concluir o levantamento estrutural e avançar para acabamento interno e iluminação.",
         checklist: [
-          { feito: true, texto: "Definição de dimensões e orçamento de materiais" },
+          { feito: true, texto: "Definição de dimensões e lista de materiais" },
           { feito: true, texto: "Separação inicial de obsidianas e blocos base" },
           { feito: false, texto: "Finalizar estrutura principal e iluminação com shroomlight" },
           { feito: false, texto: "Acabamento de detalhes e entrega ao cliente" }
@@ -569,10 +624,10 @@
         dimensoes: "69 × 43 × 69 blocos",
         prazo: "2 dias (29/12 a 30/12)",
         inicio: "29/12/26 às 17:00",
-        custoMateriais: "R$ 405.206 (estimado)",
-        criterioConclusao: "Estrutura completa, iluminação/acabamento finalizados e validação final com o cliente.",
+        materiais: "Concreto/lã, stone bricks, shroomlight e obsidianas",
+        criterioConclusao: "Estrutura completa, iluminação e acabamento finalizados e validação com o cliente.",
         observacoes:
-          "Materiais principais calculados (concreto/lã, stone bricks e shroomlight). Obsidianas já disponíveis."
+          "Materiais principais mapeados e obsidianas já disponíveis para a execução."
       },
       {
         titulo: "Base do Estrelato (BatCaverna)",
@@ -582,17 +637,17 @@
         statusClasse: "aguardando",
         progresso: 20,
         etapaAtual: 0,
-        proximoPasso: "Confirmar a taxa de garantia (R$ 500k) ao logar para montar o schematic e iniciar a obra.",
+        proximoPasso: "Confirmar a etapa inicial acordada ao entrar no servidor para montar o schematic e iniciar a obra.",
         checklist: [
-          { feito: true, texto: "Briefing inicial: paleta preto/amarelo/cinza e layout dos ambientes" },
-          { feito: false, texto: "Confirmação da taxa de garantia (R$ 500k)" },
+          { feito: true, texto: "Briefing inicial: paleta preto, amarelo e cinza e layout dos ambientes" },
+          { feito: false, texto: "Confirmação inicial do cliente no servidor" },
           { feito: false, texto: "Criação e aprovação do schematic 30×30×30" },
           { feito: false, texto: "Construção da base, sala de 2 regears e detalhes do teto" }
         ],
         dimensoes: "30 × 30 × 30 blocos (em análise)",
         prazo: "A definir após aprovação do schematic",
-        inicio: "Aguardando taxa de garantia",
-        custoMateriais: "A calcular",
+        inicio: "Aguardando confirmação inicial",
+        materiais: "A definir no schematic (paleta preto, amarelo e cinza)",
         criterioConclusao: "Schematic aprovado, construção da base e salas concluídas e conferência final.",
         observacoes:
           "Divisão planejada com 2 quartos, centro amplo para itens, sala de 2 regears, caminhos e espeleotemas no teto."
@@ -602,10 +657,12 @@
 
     const ETAPAS = ["Briefing", "Materiais", "Estrutura", "Acabamento", "Entrega"];
     let filtroAtivo = "todos";
+    let termoBusca = "";
 
     function renderHeaderAndTiers() {
       document.getElementById("brand-name").textContent = NOME_ESTUDIO;
       document.getElementById("brand-subtitle").textContent = SUBTITULO_ESTUDIO;
+      document.getElementById("discord-guide").textContent = GUIA_DISCORD;
       document.getElementById("footer-contact").textContent = TEXTO_RODAPE;
       document.getElementById("last-update").textContent = ULTIMA_ATUALIZACAO;
 
@@ -640,14 +697,22 @@
 
     function renderProjects() {
       const container = document.getElementById("projects");
-      const lista = filtroAtivo === "todos"
-        ? PROJETOS
-        : PROJETOS.filter(p => p.statusClasse === filtroAtivo);
+      const buscaLimpa = termoBusca.trim().toLowerCase();
+
+      const lista = PROJETOS.filter(p => {
+        const bateFiltro = filtroAtivo === "todos" || p.statusClasse === filtroAtivo;
+        const bateBusca =
+          !buscaLimpa ||
+          p.titulo.toLowerCase().includes(buscaLimpa) ||
+          p.cliente.toLowerCase().includes(buscaLimpa) ||
+          (p.nivel || "").toLowerCase().includes(buscaLimpa);
+        return bateFiltro && bateBusca;
+      });
 
       if (!lista.length) {
         container.innerHTML = `
           <div class="card">
-            <p style="color: var(--muted); text-align: center;">Nenhum projeto nessa categoria no momento.</p>
+            <p style="color: var(--muted); text-align: center;">Nenhum projeto encontrado para esse filtro ou busca.</p>
           </div>
         `;
         return;
@@ -675,63 +740,4 @@
                 <h2 class="project-title">${p.titulo}</h2>
                 <div class="client">Cliente: ${p.cliente}</div>
               </div>
-              <div class="badges">
-                <span class="level-badge">${p.nivel || "Nível 1"}</span>
-                <span class="status ${p.statusClasse}">${p.statusTexto}</span>
-              </div>
-            </div>
-
-            <div class="next-step-box">
-              <span class="next-step-label">Próximo passo</span>
-              <span>${p.proximoPasso}</span>
-            </div>
-
-            <div class="progress-wrap">
-              <div class="progress-top">
-                <span>Progresso geral</span>
-                <strong>${p.progresso}%</strong>
-              </div>
-              <div class="progress-bar">
-                <div class="progress-fill" style="width: ${p.progresso}%"></div>
-              </div>
-            </div>
-
-            <div class="steps">${stepsHtml}</div>
-
-            <div class="checklist-box">
-              <div class="checklist-title">Checklist de entregas</div>
-              <ul class="checklist">${checklistHtml}</ul>
-            </div>
-
-            <div class="info-grid">
-              <div class="info-item">
-                <div class="info-label">Dimensões</div>
-                <div class="info-value">${p.dimensoes}</div>
-              </div>
-              <div class="info-item">
-                <div class="info-label">Prazo esperado</div>
-                <div class="info-value">${p.prazo}</div>
-              </div>
-              <div class="info-item">
-                <div class="info-label">Início</div>
-                <div class="info-value">${p.inicio}</div>
-              </div>
-              <div class="info-item">
-                <div class="info-label">Materiais</div>
-                <div class="info-value">${p.custoMateriais}</div>
-              </div>
-            </div>
-
-            <div class="notes">
-              <strong>Notas:</strong> ${p.observacoes}
-            </div>
-
-            <div class="completion-rule">
-              <strong>Critério de conclusão:</strong> ${p.criterioConclusao}
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    do
+              <div class="
