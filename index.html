@@ -6,18 +6,18 @@
   <title>Estúdio de Construções | Painel de Projetos</title>
   <style>
     :root {
-      --bg: #161412;
-      --surface: #1f1c19;
-      --surface-soft: #27231f;
-      --border: #352f29;
-      --text: #f4efe6;
-      --muted: #b3a89a;
-      --accent: #e5b25d;
-      --accent-soft: rgba(229, 178, 93, 0.13);
-      --green: #7bc496;
-      --green-soft: rgba(123, 196, 150, 0.13);
-      --blue: #89b4e8;
-      --blue-soft: rgba(137, 180, 232, 0.13);
+      --bg: #11161d;
+      --surface: #171e28;
+      --surface-soft: #1e2734;
+      --border: #2b3748;
+      --text: #eef2f7;
+      --muted: #9aa7b8;
+      --accent: #7aa8e6;
+      --accent-soft: rgba(122, 168, 230, 0.14);
+      --sand: #d8c7a8;
+      --sand-soft: rgba(216, 199, 168, 0.13);
+      --green: #6fc29a;
+      --green-soft: rgba(111, 194, 154, 0.14);
       --radius: 16px;
     }
 
@@ -29,7 +29,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top, #231e18 0%, var(--bg) 52%);
+      background: linear-gradient(180deg, #161f2c 0%, var(--bg) 360px);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.55;
@@ -47,6 +47,18 @@
       border-radius: var(--radius);
       padding: 24px 20px;
       margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--sand));
     }
 
     .topbar {
@@ -63,9 +75,9 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(229, 178, 93, 0.28);
+      color: var(--sand);
+      background: var(--sand-soft);
+      border: 1px solid rgba(216, 199, 168, 0.28);
       padding: 5px 11px;
       border-radius: 999px;
     }
@@ -123,7 +135,7 @@
     }
 
     .section-title {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
@@ -147,7 +159,7 @@
     .tier-name {
       font-size: 0.92rem;
       font-weight: 700;
-      color: var(--text);
+      color: var(--sand);
       margin-bottom: 4px;
     }
 
@@ -171,7 +183,8 @@
       flex-wrap: wrap;
     }
 
-    .filter-btn {
+    .filter-btn,
+    .copy-btn {
       background: var(--surface);
       color: var(--muted);
       border: 1px solid var(--border);
@@ -187,7 +200,16 @@
     .filter-btn:hover {
       background: var(--accent-soft);
       color: var(--accent);
-      border-color: rgba(229, 178, 93, 0.45);
+      border-color: rgba(122, 168, 230, 0.45);
+    }
+
+    .copy-btn {
+      color: var(--sand);
+      border-color: rgba(216, 199, 168, 0.3);
+    }
+
+    .copy-btn:hover {
+      background: var(--sand-soft);
     }
 
     .projects {
@@ -224,6 +246,23 @@
       margin-top: 2px;
     }
 
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .level-badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--sand-soft);
+      color: var(--sand);
+      border: 1px solid rgba(216, 199, 168, 0.28);
+    }
+
     .status {
       font-size: 0.78rem;
       font-weight: 600;
@@ -233,21 +272,21 @@
     }
 
     .status.andamento {
-      background: var(--blue-soft);
-      color: var(--blue);
-      border: 1px solid rgba(137, 180, 232, 0.3);
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(122, 168, 230, 0.32);
     }
 
     .status.aguardando {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(229, 178, 93, 0.3);
+      background: var(--sand-soft);
+      color: var(--sand);
+      border: 1px solid rgba(216, 199, 168, 0.32);
     }
 
     .status.concluido {
       background: var(--green-soft);
       color: var(--green);
-      border: 1px solid rgba(123, 196, 150, 0.3);
+      border: 1px solid rgba(111, 194, 154, 0.32);
     }
 
     .next-step-box {
@@ -293,7 +332,7 @@
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, #d39940, var(--accent));
+      background: linear-gradient(90deg, var(--accent), var(--sand));
       border-radius: 999px;
       transition: width 0.35s ease;
     }
@@ -317,14 +356,14 @@
 
     .step.done {
       background: var(--green-soft);
-      border-color: rgba(123, 196, 150, 0.35);
+      border-color: rgba(111, 194, 154, 0.35);
       color: var(--green);
       font-weight: 600;
     }
 
     .step.active {
       background: var(--accent-soft);
-      border-color: rgba(229, 178, 93, 0.45);
+      border-color: rgba(122, 168, 230, 0.45);
       color: var(--accent);
       font-weight: 600;
     }
@@ -458,14 +497,14 @@
       </div>
       <h1>Painel de Acompanhamento de Projetos</h1>
       <p id="brand-subtitle">
-        Transparência em cada etapa: acompanhe status, próximos marcos, checklist de entrega, prazos e custos de materiais.
+        Transparência em cada etapa: acompanhe nível do projeto, status, próximos marcos, checklist e previsão de entrega.
       </p>
     </header>
 
     <section class="stats" id="stats"></section>
 
     <section class="section-box">
-      <div class="section-title">Padrão de atendimento (Níveis 1 a 3)</div>
+      <div class="section-title">Níveis de serviço</div>
       <div class="tiers" id="tiers"></div>
     </section>
 
@@ -476,6 +515,7 @@
         <button class="filter-btn" data-filter="aguardando">Aguardando</button>
         <button class="filter-btn" data-filter="concluido">Concluídos</button>
       </div>
+      <button class="copy-btn" id="copy-link-btn" type="button">Copiar link do painel</button>
     </div>
 
     <main class="projects" id="projects"></main>
@@ -491,7 +531,7 @@
     // =====================================================
     const NOME_ESTUDIO = "Estúdio de Construções";
     const SUBTITULO_ESTUDIO =
-      "Transparência em cada etapa: acompanhe status, próximos marcos, checklist de entrega, prazos e custos de materiais.";
+      "Transparência em cada etapa: acompanhe nível do projeto, status, próximos marcos, checklist e previsão de entrega.";
     const TEXTO_RODAPE = "Alinhamentos, confirmações e atualizações diretamente pelo Discord.";
     const ULTIMA_ATUALIZACAO = "30/12/2026";
 
@@ -502,11 +542,11 @@
       },
       {
         nome: "Nível 2 • Estruturado",
-        descricao: "Projetos médios/grandes com divisão de ambientes, materiais detalhados e acompanhamento por etapas."
+        descricao: "Projetos amplos com divisão de espaços, estimativa de materiais e acompanhamento por etapas."
       },
       {
         nome: "Nível 3 • Sob Medida",
-        descricao: "Bases temáticas complexas com schematic, detalhes arquitetônicos e conferência final."
+        descricao: "Bases temáticas detalhadas com schematic, ambientes dedicados e conferência final."
       }
     ];
 
@@ -514,6 +554,7 @@
       {
         titulo: "Sala de Reuniões da Fug",
         cliente: "Clã Fug",
+        nivel: "Nível 2 • Estruturado",
         statusTexto: "Em andamento",
         statusClasse: "andamento", // opcoes: andamento | aguardando | concluido
         progresso: 55,
@@ -536,6 +577,7 @@
       {
         titulo: "Base do Estrelato (BatCaverna)",
         cliente: "starwywy",
+        nivel: "Nível 3 • Sob Medida",
         statusTexto: "Aguardando confirmação",
         statusClasse: "aguardando",
         progresso: 20,
@@ -633,7 +675,10 @@
                 <h2 class="project-title">${p.titulo}</h2>
                 <div class="client">Cliente: ${p.cliente}</div>
               </div>
-              <span class="status ${p.statusClasse}">${p.statusTexto}</span>
+              <div class="badges">
+                <span class="level-badge">${p.nivel || "Nível 1"}</span>
+                <span class="status ${p.statusClasse}">${p.statusTexto}</span>
+              </div>
             </div>
 
             <div class="next-step-box">
@@ -689,18 +734,4 @@
       }).join("");
     }
 
-    document.querySelectorAll(".filter-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        filtroAtivo = btn.dataset.filter;
-        renderProjects();
-      });
-    });
-
-    renderHeaderAndTiers();
-    renderStats();
-    renderProjects();
-  </script>
-</body>
-</html>
+    do
