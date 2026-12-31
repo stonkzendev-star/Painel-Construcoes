@@ -258,12 +258,14 @@
       margin-bottom: 12px;
     }
 
+    .highlights-grid,
     .tiers {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
     }
 
+    .highlight-card,
     .tier {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -271,13 +273,35 @@
       padding: 12px;
     }
 
+    .highlight-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .highlight-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(224, 108, 83, 0.25);
+      flex-shrink: 0;
+    }
+
+    .highlight-title,
     .tier-name {
       font-size: 0.92rem;
       font-weight: 700;
       color: var(--sand);
-      margin-bottom: 4px;
     }
 
+    .highlight-desc,
     .tier-desc {
       font-size: 0.82rem;
       color: var(--muted);
@@ -360,6 +384,54 @@
       color: var(--muted);
     }
 
+    .faq-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .faq-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "▾";
+      color: var(--muted);
+      font-size: 0.85rem;
+      transition: transform 0.2s ease;
+    }
+
+    .faq-item[open] summary::after {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      padding: 0 14px 12px;
+      font-size: 0.86rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
     .filter-btn,
     .action-btn {
       background: var(--surface);
@@ -429,6 +501,16 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .mode-badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(224, 108, 83, 0.28);
     }
 
     .level-badge {
@@ -661,6 +743,7 @@ itle {
     }
 
     @media (max-width: 720px) {
+      .highlights-grid,
       .tiers {
         grid-template-columns: 1fr;
       }
@@ -720,6 +803,11 @@ itle {
     <section class="stats" id="stats"></section>
 
     <section class="section-box">
+      <div class="section-title">Como funciona o atendimento</div>
+      <div class="highlights-grid" id="highlights"></div>
+    </section>
+
+    <section class="section-box">
       <div class="section-title">Níveis de serviço</div>
       <div class="tiers" id="tiers"></div>
     </section>
@@ -762,6 +850,11 @@ itle {
       </div>
     </section>
 
+    <section class="section-box" id="faq-section">
+      <div class="section-title">Perguntas frequentes</div>
+      <div class="faq-list" id="faq-list"></div>
+    </section>
+
     <footer>
       <span id="footer-contact">Construções realizadas no Deadmc, com atualizações registradas por etapa no painel e alinhadas no Discord.</span>
     </footer>
@@ -779,6 +872,24 @@ itle {
     const TEXTO_RODAPE = "Construções realizadas no Deadmc, com atualizações registradas por etapa no painel e alinhadas no Discord.";
     const ULTIMA_ATUALIZACAO = "31/12/2026";
 
+    const DESTAQUES_ATENDIMENTO = [
+      {
+        icone: "🧭",
+        titulo: "Acompanhamento por etapa",
+        descricao: "Cada obra avança por marcos claros, com progresso visível, checklist e próximo passo no painel."
+      },
+      {
+        icone: "💬",
+        titulo: "Suporte no Discord",
+        descricao: "Alinhamento direto pelo Discord com stonkzen_ty para conferir detalhes, ajustes e combinações."
+      },
+      {
+        icone: "📐",
+        titulo: "Planejamento organizado",
+        descricao: "Definição prévia de dimensões, nível de serviço, materiais e critérios de conclusão antes da entrega."
+      }
+    ];
+
     const NIVEIS_SERVICO = [
       {
         nome: "Nível 1 • Essencial",
@@ -794,10 +905,26 @@ itle {
       }
     ];
 
+    const FAQ_ITENS = [
+      {
+        pergunta: "Como posso fazer um pedido de construção?",
+        resposta: "Clique em 'Abrir formulário de pedido' na seção de pedidos, preencha as informações da obra e aguarde o contato pelo Discord (stonkzen_ty) para alinhar os detalhes."
+      },
+      {
+        pergunta: "Como funciona o prazo e o schematic?",
+        resposta: "O prazo depende do tamanho, do nível de serviço e da necessidade de schematic. Em projetos maiores ou pausados em datas comemorativas, o próximo passo fica registrado no cartão do projeto."
+      },
+      {
+        pergunta: "Onde tiro dúvidas ou acompanho minha obra?",
+        resposta: "Você pode conferir o andamento direto neste painel e chamar em stonkzen_ty no Discord para falar sobre o seu pedido."
+      }
+    ];
+
     const PROJETOS = [
       {
         titulo: "Sala de Reuniões da Fug",
         cliente: "Clã Fug",
+        modo: "Deadmc • Semianarquia",
         nivel: "Nível 2 • Estruturado",
         statusTexto: "Concluído",
         statusClasse: "concluido",
@@ -821,6 +948,7 @@ itle {
       {
         titulo: "Base do Estrelato (BatCaverna)",
         cliente: "starwywy",
+        modo: "Deadmc • Semianarquia",
         nivel: "Nível 3 • Sob Medida",
         statusTexto: "Aguardando confirmação",
         statusClasse: "aguardando",
@@ -871,7 +999,7 @@ itle {
       aplicarTema(proximo.id);
     });
 
-    function renderHeaderAndTiers() {
+    function renderHeaderAndSections() {
       document.getElementById("brand-name").textContent = NOME_ESTUDIO;
       document.getElementById("server-logo").src = LOGO_SERVIDOR;
       document.getElementById("server-name-label").textContent = "Construções no " + NOME_SERVIDOR;
@@ -882,8 +1010,22 @@ itle {
       document.getElementById("last-update").textContent = ULTIMA_ATUALIZACAO;
       document.getElementById("order-form-link").href = LINK_FORMULARIO;
 
+      document.getElementById("highlights").innerHTML = DESTAQUES_ATENDIMENTO.map(h =>
+        '<div class="highlight-card">' +
+          '<div class="highlight-top"><span class="highlight-icon" aria-hidden="true">' + h.icone + '</span><div class="highlight-title">' + h.titulo + "</div></div>" +
+          '<div class="highlight-desc">' + h.descricao + "</div>" +
+        "</div>"
+      ).join("");
+
       document.getElementById("tiers").innerHTML = NIVEIS_SERVICO.map(n =>
         '<div class="tier"><div class="tier-name">' + n.nome + '</div><div class="tier-desc">' + n.descricao + "</div></div>"
+      ).join("");
+
+      document.getElementById("faq-list").innerHTML = FAQ_ITENS.map(item =>
+        '<details class="faq-item">' +
+          "<summary>" + item.pergunta + "</summary>" +
+          '<div class="faq-answer">' + item.resposta + "</div>" +
+        "</details>"
       ).join("");
     }
 
@@ -910,7 +1052,8 @@ itle {
           !buscaLimpa ||
           p.titulo.toLowerCase().includes(buscaLimpa) ||
           p.cliente.toLowerCase().includes(buscaLimpa) ||
-          (p.nivel || "").toLowerCase().includes(buscaLimpa);
+          (p.nivel || "").toLowerCase().includes(buscaLimpa) ||
+          (p.modo || "").toLowerCase().includes(buscaLimpa);
         return bateFiltro && bateBusca;
       });
 
@@ -936,11 +1079,15 @@ itle {
           ? '<div class="project-photo-wrap"><img class="project-photo" src="' + p.imagem + '" alt="Foto do projeto ' + p.titulo + '" loading="lazy" /></div>'
           : "";
 
+        const modeHtml = p.modo
+          ? '<span class="mode-badge">' + p.modo + "</span>"
+          : "";
+
         return (
           '<article class="card">' +
             '<div class="card-header">' +
               '<div><h2 class="project-title">' + p.titulo + '</h2><div class="client">Cliente: ' + p.cliente + "</div></div>" +
-              '<div class="badges"><span class="level-badge">' + (p.nivel || "Nível 1") + '</span><span class="status ' + p.statusClasse + '">' + p.statusTexto + "</span></div>" +
+              '<div class="badges">' + modeHtml + '<span class="level-badge">' + (p.nivel || "Nível 1") + '</span><span class="status ' + p.statusClasse + '">' + p.statusTexto + "</span></div>" +
             "</div>" +
             photoHtml +
             '<div class="next-step-box"><span class="next-step-label">Próximo passo</span><span>' + p.proximoPasso + "</span></div>" +
@@ -1002,7 +1149,7 @@ itle {
     } catch {}
 
     aplicarTema(temaSalvo);
-    renderHeaderAndTiers();
+    renderHeaderAndSections();
     renderStats();
     renderProjects();
   </script>
