@@ -6,11 +6,11 @@
   <title>Estúdio de Construções | Painel de Projetos • Deadmc</title>
   <style>
     :root {
-      --bg: #090a0c;
-      --bg-grad-top: #181213;
-      --surface: #111317;
-      --surface-soft: #171a20;
-      --border: #252932;
+      --bg: #07080a;
+      --bg-grad-top: #140f11;
+      --surface: #0e1014;
+      --surface-soft: #14171d;
+      --border: #222630;
       --text: #f2f4f7;
       --muted: #9ca3af;
       --accent: #e06c53;
@@ -19,7 +19,7 @@
       --sand-soft: rgba(216, 199, 168, 0.12);
       --green: #67a875;
       --green-soft: rgba(103, 168, 117, 0.14);
-      --logo-bg: #090a0c;
+      --logo-bg: #07080a;
       --radius: 16px;
     }
 
@@ -271,117 +271,122 @@
       color: var(--muted);
     }
 
-    .showcase-stage {
+    .showcase-wrap {
       position: relative;
-      background: var(--surface-soft);
+      padding: 18px 46px 14px;
+      background: radial-gradient(circle at 50% 20%, rgba(224, 108, 83, 0.09), rgba(9, 10, 13, 0.96) 72%);
       border: 1px solid var(--border);
       border-radius: 14px;
       overflow: hidden;
     }
 
-    .showcase-slide {
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      align-items: stretch;
+    .showcase-card {
+      max-width: 540px;
+      margin: 0 auto;
+      background: rgba(16, 19, 25, 0.92);
+      border: 1px solid rgba(224, 108, 83, 0.28);
+      border-radius: 14px;
+      padding: 14px 14px 12px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
     }
 
-    .showcase-media {
+    .showcase-caption-top {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sand);
+      text-align: center;
+      margin-bottom: 4px;
+      opacity: 0.85;
+    }
+
+    .showcase-title-center {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .showcase-frame {
       position: relative;
-      min-height: 220px;
-      max-height: 300px;
-      background: #0d0f13;
+      border-radius: 10px;
       overflow: hidden;
+      border: 1px solid var(--border);
+      background: #07080b;
+      aspect-ratio: 16 / 9;
     }
 
     .showcase-img {
       width: 100%;
       height: 100%;
-      max-height: 300px;
       object-fit: cover;
       display: block;
     }
 
-    .showcase-body {
-      padding: 16px 18px;
+    .showcase-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 8, 11, 0.14) 0%, rgba(7, 8, 11, 0.68) 100%);
+      pointer-events: none;
+    }
+
+    .showcase-footer-info {
       display: flex;
-      flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
-    }
-
-    .showcase-top-badges {
-      display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 6px;
-    }
-
-    .showcase-title {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 3px;
-    }
-
-    .showcase-client {
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .showcase-desc {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .showcase-meta {
+      gap: 8px;
+      margin-top: 10px;
       font-size: 0.8rem;
-      color: var(--sand);
-      font-weight: 600;
-    }
-
-    .showcase-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
-      border-top: 1px solid var(--border);
-      background: var(--surface);
+      color: var(--muted);
       flex-wrap: wrap;
     }
 
-    .showcase-arrows {
-      display: flex;
-      gap: 6px;
+    .showcase-clue {
+      color: var(--sand);
+      font-style: italic;
     }
 
-    .carousel-btn {
-      width: 32px;
-      height: 32px;
+    .floating-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
       border-radius: 999px;
-      background: var(--surface-soft);
+      background: rgba(14, 17, 23, 0.88);
       color: var(--text);
       border: 1px solid var(--border);
-      font-size: 0.95rem;
+      font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       transition: all 0.2s ease;
+      z-index: 2;
     }
 
-    .carousel-btn:hover {
+    .floating-arrow:hover {
       border-color: var(--accent);
       color: var(--accent);
     }
 
+    .floating-arrow.prev {
+      left: 10px;
+    }
+
+    .floating-arrow.next {
+      right: 10px;
+    }
+
     .showcase-dots {
       display: flex;
+      justify-content: center;
       align-items: center;
       gap: 6px;
+      margin-top: 12px;
     }
 
     .showcase-dot {
@@ -927,12 +932,8 @@ itle {
     }
 
     @media (max-width: 720px) {
-      .showcase-slide {
-        grid-template-columns: 1fr;
-      }
-      .showcase-media,
-      .showcase-img {
-        max-height: 210px;
+      .showcase-wrap {
+        padding: 14px 38px 12px;
       }
       .highlights-grid,
       .tiers {
@@ -998,7 +999,7 @@ itle {
         <div class="section-title">Vitrine de finalizados</div>
         <span class="section-sub" id="showcase-status-label">Troca automática a cada 5s</span>
       </div>
-      <div class="showcase-stage" id="showcase-stage"></div>
+      <div class="showcase-wrap" id="showcase-wrap"></div>
     </section>
 
     <nav class="nav-tabs" aria-label="Seções do painel">
@@ -1134,9 +1135,19 @@ itle {
       }
     ];
 
-    const FOTOS_ROLETA_FINALIZADOS = [
-      "Screenshot_20261231-040256.png",
-      "Screenshot_20261230-235934~2.jpg"
+    const VITRINE_FINALIZADOS = [
+      {
+        titulo: "Sala de Reuniões da Fug",
+        subtitulo: "Registro • Semianarquia",
+        imagem: "Screenshot_20261230-235934~2.jpg",
+        pista: "Sombras, pedra e brasas onde acordos são selados."
+      },
+      {
+        titulo: "Base do Evento de Natal",
+        subtitulo: "Arquivo Sazonal • Inverno",
+        imagem: "Screenshot_20261231-040256.png",
+        pista: "Luzes acesas no gelo quando o resto da mata silencia."
+      }
     ];
 
     const PROJETOS = [
@@ -1163,30 +1174,6 @@ itle {
         materiais: "Concreto/lã, stone bricks, shroomlight e obsidianas",
         criterioConclusao: "Estrutura completa, iluminação e acabamento finalizados e validação com o cliente.",
         observacoes: "Projeto concluído com registro visual da entrega."
-      },
-      {
-        titulo: "Base do Evento de Natal",
-        cliente: "Evento Deadmc",
-        modo: "Deadmc • Evento de Natal",
-        nivel: "Nível 3 • Sob Medida",
-        statusTexto: "Concluído",
-        statusClasse: "concluido",
-        progresso: 100,
-        etapaAtual: 4,
-        imagem: "Screenshot_20261231-040256.png",
-        proximoPasso: "Construção temática concluída para o evento de Natal.",
-        checklist: [
-          { feito: true, texto: "Planejamento temático de Natal e integração com área nevada" },
-          { feito: true, texto: "Construção da fachada principal, bengalas doces e detalhes no telhado" },
-          { feito: true, texto: "Iluminação interna e composição com pinheiros nevados e boneco de neve" },
-          { feito: true, texto: "Finalização visual e pronta para exibição na vitrine" }
-        ],
-        dimensoes: "Base temática de evento (área externa nevada)",
-        prazo: "Concluída para o evento de Natal",
-        inicio: "Concluída em 31/12/2026",
-        materiais: "Madeira, neve, blocos festivos vermelho/branco, iluminação quente e pinheiros",
-        criterioConclusao: "Fachada, detalhes temáticos e entorno nevado finalizados.",
-        observacoes: "Base criada para o evento de Natal do servidor e adicionada à vitrine de finalizados."
       },
       {
         titulo: "Base do Estrelato (BatCaverna)",
@@ -1228,20 +1215,14 @@ itle {
     let timerVitrine = null;
     let vitrinePausada = false;
 
-    function obterFinalizadosRoleta() {
-      return PROJETOS.filter(
-        p => p.statusClasse === "concluido" && FOTOS_ROLETA_FINALIZADOS.includes(p.imagem)
-      );
-    }
-
     function renderShowcase() {
-      const stage = document.getElementById("showcase-stage");
+      const wrap = document.getElementById("showcase-wrap");
       const statusLabel = document.getElementById("showcase-status-label");
-      const itens = obterFinalizadosRoleta();
+      const itens = VITRINE_FINALIZADOS;
 
       if (!itens.length) {
-        stage.innerHTML =
-          '<div style="padding: 18px; color: var(--muted); font-size: 0.88rem;">Nenhum projeto finalizado na roleta no momento.</div>';
+        wrap.innerHTML =
+          '<div style="padding: 18px; color: var(--muted); font-size: 0.88rem; text-align: center;">Nenhum registro na vitrine no momento.</div>';
         statusLabel.textContent = "";
         return;
       }
@@ -1251,34 +1232,25 @@ itle {
 
       const atual = itens[indiceVitrine];
       const dotsHtml = itens.map((_, idx) =>
-        '<button class="showcase-dot ' + (idx === indiceVitrine ? "active" : "") + '" data-dot="' + idx + '" type="button" aria-label="Ver finalizado ' + (idx + 1) + '"></button>'
+        '<button class="showcase-dot ' + (idx === indiceVitrine ? "active" : "") + '" data-dot="' + idx + '" type="button" aria-label="Ver registro ' + (idx + 1) + '"></button>'
       ).join("");
 
-      stage.innerHTML =
-        '<div class="showcase-slide">' +
-          '<div class="showcase-media">' +
-            '<img class="showcase-img" src="' + atual.imagem + '" alt="Foto da construção finalizada ' + atual.titulo + '" />' +
+      wrap.innerHTML =
+        '<button class="floating-arrow prev" id="prev-showcase-btn" type="button" aria-label="Anterior">‹</button>' +
+        '<div class="showcase-card">' +
+          '<div class="showcase-caption-top">' + atual.subtitulo + "</div>" +
+          '<div class="showcase-title-center">' + atual.titulo + "</div>" +
+          '<div class="showcase-frame">' +
+            '<img class="showcase-img" src="' + atual.imagem + '" alt="' + atual.titulo + '" />' +
+            '<div class="showcase-vignette"></div>' +
           "</div>" +
-          '<div class="showcase-body">' +
-            "<div>" +
-              '<div class="showcase-top-badges">' +
-                '<span class="status concluido">' + atual.statusTexto + "</span>" +
-                (atual.modo ? '<span class="mode-badge">' + atual.modo + "</span>" : "") +
-              "</div>" +
-              '<h2 class="showcase-title">' + atual.titulo + "</h2>" +
-              '<div class="showcase-client">Cliente: ' + atual.cliente + " • " + atual.nivel + "</div>" +
-              '<p class="showcase-desc">' + atual.observacoes + "</p>" +
-            "</div>" +
-            '<div class="showcase-meta">Dimensões: ' + atual.dimensoes + "</div>" +
+          '<div class="showcase-footer-info">' +
+            '<span class="showcase-clue">' + atual.pista + "</span>" +
+            '<span>Finalizado</span>' +
           "</div>" +
         "</div>" +
-        '<div class="showcase-controls">' +
-          '<div class="showcase-arrows">' +
-            '<button class="carousel-btn" id="prev-showcase-btn" type="button" aria-label="Projeto finalizado anterior">‹</button>' +
-            '<button class="carousel-btn" id="next-showcase-btn" type="button" aria-label="Próximo projeto finalizado">›</button>' +
-          "</div>" +
-          '<div class="showcase-dots">' + dotsHtml + "</div>" +
-        "</div>";
+        '<button class="floating-arrow next" id="next-showcase-btn" type="button" aria-label="Próximo">›</button>' +
+        '<div class="showcase-dots">' + dotsHtml + "</div>";
 
       statusLabel.textContent =
         (indiceVitrine + 1) + "/" + itens.length + (vitrinePausada ? " • Pausado" : " • Auto 5s");
@@ -1286,38 +1258,33 @@ itle {
       document.getElementById("prev-showcase-btn").addEventListener("click", () => {
         indiceVitrine = (indiceVitrine - 1 + itens.length) % itens.length;
         renderShowcase();
-        reiniciarTimerVitrine();
+        iniciarTimerVitrine();
       });
 
       document.getElementById("next-showcase-btn").addEventListener("click", () => {
         indiceVitrine = (indiceVitrine + 1) % itens.length;
         renderShowcase();
-        reiniciarTimerVitrine();
+        iniciarTimerVitrine();
       });
 
-      stage.querySelectorAll(".showcase-dot").forEach(dot => {
+      wrap.querySelectorAll(".showcase-dot").forEach(dot => {
         dot.addEventListener("click", () => {
           indiceVitrine = Number(dot.dataset.dot) || 0;
           renderShowcase();
-          reiniciarTimerVitrine();
+          iniciarTimerVitrine();
         });
       });
     }
 
     function iniciarTimerVitrine() {
       if (timerVitrine) clearInterval(timerVitrine);
-      const itens = obterFinalizadosRoleta();
-      if (itens.length <= 1) return;
+      if (VITRINE_FINALIZADOS.length <= 1) return;
       timerVitrine = setInterval(() => {
         if (!vitrinePausada) {
-          indiceVitrine = (indiceVitrine + 1) % itens.length;
+          indiceVitrine = (indiceVitrine + 1) % VITRINE_FINALIZADOS.length;
           renderShowcase();
         }
       }, INTERVALO_ROLETA_MS);
-    }
-
-    function reiniciarTimerVitrine() {
-      iniciarTimerVitrine();
     }
 
     const showcaseSection = document.getElementById("showcase-section");
