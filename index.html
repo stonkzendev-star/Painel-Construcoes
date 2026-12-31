@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estúdio de Construções | Painel de Projetos</title>
+  <title>Estúdio de Construções | Painel de Projetos • Deadmc</title>
   <style>
     :root {
-      --bg: #11161d;
-      --surface: #171e28;
-      --surface-soft: #1e2734;
-      --border: #2b3748;
-      --text: #eef2f7;
-      --muted: #9aa7b8;
-      --accent: #7aa8e6;
-      --accent-soft: rgba(122, 168, 230, 0.14);
+      --bg: #121316;
+      --surface: #191b20;
+      --surface-soft: #21242b;
+      --border: #2e323c;
+      --text: #f0f2f5;
+      --muted: #a1a8b3;
+      --accent: #e06c53;
+      --accent-soft: rgba(224, 108, 83, 0.14);
       --sand: #d8c7a8;
-      --sand-soft: rgba(216, 199, 168, 0.13);
-      --green: #6fc29a;
-      --green-soft: rgba(111, 194, 154, 0.14);
+      --sand-soft: rgba(216, 199, 168, 0.12);
+      --green: #67a875;
+      --green-soft: rgba(103, 168, 117, 0.14);
       --radius: 16px;
     }
 
@@ -29,7 +29,7 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: linear-gradient(180deg, #161f2c 0%, var(--bg) 360px);
+      background: linear-gradient(180deg, #1f191a 0%, var(--bg) 360px);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.55;
@@ -58,7 +58,7 @@
       left: 0;
       right: 0;
       height: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--sand));
+      background: linear-gradient(90deg, var(--accent), var(--green));
     }
 
     .topbar {
@@ -70,6 +70,13 @@
       margin-bottom: 14px;
     }
 
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .brand-tag {
       font-size: 0.76rem;
       font-weight: 700;
@@ -77,9 +84,31 @@
       text-transform: uppercase;
       color: var(--sand);
       background: var(--sand-soft);
-      border: 1px solid rgba(216, 199, 168, 0.28);
+      border: 1px solid rgba(216, 199, 168, 0.25);
       padding: 5px 11px;
       border-radius: 999px;
+    }
+
+    .server-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px 11px 4px 5px;
+      border-radius: 999px;
+    }
+
+    .server-logo {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+      display: block;
+      background: #0d0e11;
     }
 
     .update-pill {
@@ -250,7 +279,7 @@
       text-decoration: none;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(122, 168, 230, 0.45);
+      border: 1px solid rgba(224, 108, 83, 0.42);
       border-radius: 999px;
       padding: 9px 18px;
       font-size: 0.88rem;
@@ -259,7 +288,7 @@
     }
 
     .primary-link-btn:hover {
-      background: rgba(122, 168, 230, 0.22);
+      background: rgba(224, 108, 83, 0.22);
     }
 
     .order-note {
@@ -284,12 +313,12 @@
     .filter-btn:hover {
       background: var(--accent-soft);
       color: var(--accent);
-      border-color: rgba(122, 168, 230, 0.45);
+      border-color: rgba(224, 108, 83, 0.42);
     }
 
     .action-btn {
       color: var(--sand);
-      border-color: rgba(216, 199, 168, 0.3);
+      border-color: rgba(216, 199, 168, 0.28);
     }
 
     .action-btn:hover {
@@ -345,7 +374,7 @@
       border-radius: 999px;
       background: var(--sand-soft);
       color: var(--sand);
-      border: 1px solid rgba(216, 199, 168, 0.28);
+      border: 1px solid rgba(216, 199, 168, 0.25);
     }
 
     .status {
@@ -359,19 +388,19 @@
     .status.andamento {
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(122, 168, 230, 0.32);
+      border: 1px solid rgba(224, 108, 83, 0.32);
     }
 
     .status.aguardando {
       background: var(--sand-soft);
       color: var(--sand);
-      border: 1px solid rgba(216, 199, 168, 0.32);
+      border: 1px solid rgba(216, 199, 168, 0.28);
     }
 
     .status.concluido {
       background: var(--green-soft);
       color: var(--green);
-      border: 1px solid rgba(111, 194, 154, 0.32);
+      border: 1px solid rgba(103, 168, 117, 0.32);
     }
 
     .project-photo-wrap {
@@ -433,7 +462,7 @@ ius: 10px;
 
     .progress-fill {
       height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--sand));
+      background: linear-gradient(90deg, var(--accent), var(--green));
       border-radius: 999px;
       transition: width 0.35s ease;
     }
@@ -457,14 +486,14 @@ ius: 10px;
 
     .step.done {
       background: var(--green-soft);
-      border-color: rgba(111, 194, 154, 0.35);
+      border-color: rgba(103, 168, 117, 0.35);
       color: var(--green);
       font-weight: 600;
     }
 
     .step.active {
       background: var(--accent-soft);
-      border-color: rgba(122, 168, 230, 0.45);
+      border-color: rgba(224, 108, 83, 0.42);
       color: var(--accent);
       font-weight: 600;
     }
@@ -597,12 +626,18 @@ itle {
   <div class="container">
     <header>
       <div class="topbar">
-        <span class="brand-tag" id="brand-name">Estúdio de Construções</span>
+        <div class="brand-group">
+          <span class="brand-tag" id="brand-name">Estúdio de Construções</span>
+          <span class="server-badge">
+            <img class="server-logo" id="server-logo" src="ce1b20bf3d0642e6737deca835a90038.png" alt="Logo do servidor Deadmc" />
+            <span id="server-name-label">Construções no Deadmc</span>
+          </span>
+        </div>
         <span class="update-pill">Atualizado em <strong id="last-update"></strong></span>
       </div>
       <h1>Painel de Acompanhamento de Projetos</h1>
       <p id="brand-subtitle">
-        Acompanhamento claro por etapa: veja o nível do projeto, status, próximo marco, checklist de entregas e previsão de conclusão.
+        Construções feitas no servidor Deadmc, com acompanhamento claro por etapa: veja o nível do projeto, status, próximo marco, checklist de entregas e previsão de conclusão.
       </p>
       <div class="discord-bar">
         <div class="discord-info">
@@ -641,7 +676,7 @@ itle {
       <div class="section-title">Pedidos de construção</div>
       <div class="order-box">
         <p class="order-desc">
-          Quer solicitar uma construção personalizada? Preencha o formulário rápido no Google Formulários com as dimensões, estilo e nível desejado. Depois eu entro em contato pelo Discord para confirmar os detalhes.
+          Quer solicitar uma construção dentro do Deadmc? Preencha o formulário rápido no Google Formulários com as dimensões, estilo e nível desejado. Depois eu entro em contato pelo Discord para confirmar os detalhes.
         </p>
         <div class="order-actions">
           <a
@@ -658,18 +693,20 @@ itle {
     </section>
 
     <footer>
-      <span id="footer-contact">Atualizações registradas por etapa no painel e alinhadas no canal oficial do Discord.</span>
+      <span id="footer-contact">Construções realizadas no Deadmc, com atualizações registradas por etapa no painel e alinhadas no Discord.</span>
     </footer>
   </div>
 
   <script>
     const CONTATO_DISCORD = "stonkzen_ty";
+    const NOME_SERVIDOR = "Deadmc";
+    const LOGO_SERVIDOR = "ce1b20bf3d0642e6737deca835a90038.png";
     const LINK_FORMULARIO =
       "https://docs.google.com/forms/d/e/1FAIpQLSdT98cralvswzvexZHPU0Ouo_SYySYThUel40-BzBATsYoeIA/viewform";
     const NOME_ESTUDIO = "Estúdio de Construções";
     const SUBTITULO_ESTUDIO =
-      "Acompanhamento claro por etapa: veja o nível do projeto, status, próximo marco, checklist de entregas e previsão de conclusão.";
-    const TEXTO_RODAPE = "Atualizações registradas por etapa no painel e alinhadas no canal oficial do Discord.";
+      "Construções feitas no servidor Deadmc, com acompanhamento claro por etapa: veja o nível do projeto, status, próximo marco, checklist de entregas e previsão de conclusão.";
+    const TEXTO_RODAPE = "Construções realizadas no Deadmc, com atualizações registradas por etapa no painel e alinhadas no Discord.";
     const ULTIMA_ATUALIZACAO = "31/12/2026";
 
     const NIVEIS_SERVICO = [
@@ -741,6 +778,8 @@ itle {
 
     function renderHeaderAndTiers() {
       document.getElementById("brand-name").textContent = NOME_ESTUDIO;
+      document.getElementById("server-logo").src = LOGO_SERVIDOR;
+      document.getElementById("server-name-label").textContent = "Construções no " + NOME_SERVIDOR;
       document.getElementById("brand-subtitle").textContent = SUBTITULO_ESTUDIO;
       document.getElementById("discord-guide").textContent =
         "Chame em " + CONTATO_DISCORD + " ou acompanhe o canal/thread fixado do seu projeto para receber novidades apenas da sua obra.";
