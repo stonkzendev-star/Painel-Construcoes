@@ -205,118 +205,66 @@
       flex-wrap: wrap;
     }
 
-    .search-input,
-    .field-input,
-    .field-textarea {
-      background: var(--surface-soft);
+    .search-input {
+      background: var(--surface);
       color: var(--text);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 13px;
-      font-size: 0.86rem;
-      font-family: inherit;
-      outline: none;
-      width: 100%;
-    }
-
-    .search-input {
       border-radius: 999px;
       padding: 8px 14px;
       font-size: 0.84rem;
+      font-family: inherit;
+      outline: none;
       min-width: 220px;
-      width: auto;
-      background: var(--surface);
     }
 
-    .search-input:focus,
-    .field-input:focus,
-    .field-textarea:focus {
+    .search-input:focus {
       border-color: var(--accent);
     }
 
-    .field-textarea {
-      min-height: 86px;
-      resize: vertical;
-    }
-
-    .suggestion-grid {
-      display: grid;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .suggestion-preview {
-      background: var(--surface-soft);
-      border: 1px dashed var(--border);
-      border-radius: 12px;
-      padding: 11px 13px;
-      font-size: 0.84rem;
-      color: var(--muted);
-      margin-bottom: 12px;
-      white-space: pre-line;
-    }
-
-    .suggestion-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-
-    .suggestion-feedback {
-      font-size: 0.82rem;
-      color: var(--green);
-      font-weight: 600;
-    }
-
-    .logged-list {
-      display: grid;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    .logged-item {
+    .order-box {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
-    }
-
-    .logged-top {
+      padding: 16px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 4px;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .logged-topic {
+    .order-desc {
+      color: var(--muted);
       font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text);
     }
 
-    .logged-meta {
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 6px;
+    .order-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
     }
 
-    .logged-desc {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .sug-tag {
-      font-size: 0.73rem;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 999px;
+    .primary-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
       background: var(--accent-soft);
       color: var(--accent);
-      border: 1px solid rgba(122, 168, 230, 0.3);
+      border: 1px solid rgba(122, 168, 230, 0.45);
+      border-radius: 999px;
+      padding: 9px 18px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+
+    .primary-link-btn:hover {
+      background: rgba(122, 168, 230, 0.22);
+    }
+
+    .order-note {
+      font-size: 0.8rem;
+      color: var(--muted);
     }
 
     .filter-btn,
@@ -689,42 +637,24 @@ itle {
 
     <main class="projects" id="projects"></main>
 
-    <section class="section-box" id="suggestions-section">
-      <div class="section-title">Canal de sugestões</div>
-      <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 12px;">
-        Tem alguma ideia para melhorar o painel ou o atendimento? Monte a mensagem abaixo, copie e envie no Discord.
-      </p>
-      <div class="suggestion-grid">
-        <input
-          class="field-input"
-          id="sug-autor"
-          type="text"
-          placeholder="Seu nick ou nome (opcional)"
-          aria-label="Seu nick ou nome"
-        />
-        <input
-          class="field-input"
-          id="sug-topico"
-          type="text"
-          placeholder="Sobre o que é? (ex.: painel, etapas, prazos)"
-          aria-label="Sobre o que é a sugestão"
-        />
-        <textarea
-          class="field-textarea"
-          id="sug-texto"
-          placeholder="Escreva aqui o que você acha que dá para melhorar..."
-          aria-label="Texto da sugestão"
-        ></textarea>
+    <section class="section-box" id="orders-section">
+      <div class="section-title">Pedidos de construção</div>
+      <div class="order-box">
+        <p class="order-desc">
+          Quer solicitar uma construção personalizada? Preencha o formulário rápido no Google Formulários com as dimensões, estilo e nível desejado. Depois eu entro em contato pelo Discord para confirmar os detalhes.
+        </p>
+        <div class="order-actions">
+          <a
+            class="primary-link-btn"
+            id="order-form-link"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSdT98cralvswzvexZHPU0Ouo_SYySYThUel40-BzBATsYoeIA/viewform"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Abrir formulário de pedido</a>
+          <button class="action-btn" id="copy-discord-order-btn" type="button">Copiar Discord</button>
+        </div>
+        <span class="order-note">O formulário abre em uma nova aba. Não envie informações pessoais como endereço, telefone ou senhas.</span>
       </div>
-      <div class="suggestion-preview" id="sug-preview"></div>
-      <div class="suggestion-actions">
-        <button class="action-btn" id="copy-sug-btn" type="button">Copiar sugestão para o Discord</button>
-        <button class="filter-btn" id="clear-sug-btn" type="button">Limpar campos</button>
-        <span class="suggestion-feedback" id="sug-feedback"></span>
-      </div>
-
-      <div class="section-title" style="margin-bottom: 6px;">Sugestões registradas no painel</div>
-      <div class="logged-list" id="logged-suggestions"></div>
     </section>
 
     <footer>
@@ -734,6 +664,8 @@ itle {
 
   <script>
     const CONTATO_DISCORD = "stonkzen_ty";
+    const LINK_FORMULARIO =
+      "https://docs.google.com/forms/d/e/1FAIpQLSdT98cralvswzvexZHPU0Ouo_SYySYThUel40-BzBATsYoeIA/viewform";
     const NOME_ESTUDIO = "Estúdio de Construções";
     const SUBTITULO_ESTUDIO =
       "Acompanhamento claro por etapa: veja o nível do projeto, status, próximo marco, checklist de entregas e previsão de conclusão.";
@@ -803,8 +735,6 @@ itle {
       }
     ];
 
-    const SUGESTOES_RECEBIDAS = [];
-
     const ETAPAS = ["Briefing", "Materiais", "Estrutura", "Acabamento", "Entrega"];
     let filtroAtivo = "todos";
     let termoBusca = "";
@@ -816,6 +746,7 @@ itle {
         "Chame em " + CONTATO_DISCORD + " ou acompanhe o canal/thread fixado do seu projeto para receber novidades apenas da sua obra.";
       document.getElementById("footer-contact").textContent = TEXTO_RODAPE;
       document.getElementById("last-update").textContent = ULTIMA_ATUALIZACAO;
+      document.getElementById("order-form-link").href = LINK_FORMULARIO;
 
       document.getElementById("tiers").innerHTML = NIVEIS_SERVICO.map(n =>
         '<div class="tier"><div class="tier-name">' + n.nome + '</div><div class="tier-desc">' + n.descricao + "</div></div>"
@@ -895,36 +826,23 @@ itle {
       }).join("");
     }
 
-    function renderLoggedSuggestions() {
-      const box = document.getElementById("logged-suggestions");
-      if (!SUGESTOES_RECEBIDAS.length) {
-        box.innerHTML =
-          '<div class="logged-item"><div class="logged-desc">Nenhuma sugestão publicada ainda.</div></div>';
-        return;
-      }
-
-      box.innerHTML = SUGESTOES_RECEBIDAS.map(s =>
-        '<div class="logged-item">' +
-          '<div class="logged-top"><span class="logged-topic">' + s.topico + '</span><span class="sug-tag">' + (s.status || "Registrada") + "</span></div>" +
-          '<div class="logged-meta">Enviado por: ' + (s.autor || "Anônimo") + "</div>" +
-          '<div class="logged-desc">' + s.detalhes + "</div>" +
-        "</div>"
-      ).join("");
-    }
-
-    function montarSugestao() {
-      const autor = document.getElementById("sug-autor").value.trim() || "Visitante";
-      const topico = document.getElementById("sug-topico").value.trim() || "Melhoria geral";
-      const texto = document.getElementById("sug-texto").value.trim();
-
-      const mensagem =
-        "Sugestão para " + NOME_ESTUDIO + " (" + CONTATO_DISCORD + ")\n" +
-        "De: " + autor + "\n" +
-        "Tema: " + topico + "\n" +
-        "Detalhes: " + (texto || "(escreva sua sugestão acima)");
-
-      document.getElementById("sug-preview").textContent = mensagem;
-      return { mensagem, temTexto: Boolean(texto) };
+    function ligarBotaoCopiarDiscord(btnId) {
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      btn.addEventListener("click", async () => {
+        const original = btn.textContent;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(CONTATO_DISCORD);
+            btn.textContent = "Copiado: " + CONTATO_DISCORD;
+          } else {
+            btn.textContent = "Discord: " + CONTATO_DISCORD;
+          }
+        } catch {
+          btn.textContent = "Discord: " + CONTATO_DISCORD;
+        }
+        setTimeout(() => { btn.textContent = original; }, 2400);
+      });
     }
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
@@ -941,59 +859,12 @@ itle {
       renderProjects();
     });
 
-    ["sug-autor", "sug-topico", "sug-texto"].forEach(id => {
-      document.getElementById(id).addEventListener("input", () => {
-        document.getElementById("sug-feedback").textContent = "";
-        montarSugestao();
-      });
-    });
-
-    document.getElementById("copy-sug-btn").addEventListener("click", async () => {
-      const { mensagem, temTexto } = montarSugestao();
-      const feedback = document.getElementById("sug-feedback");
-      if (!temTexto) {
-        feedback.textContent = "Escreva a sugestão antes de copiar.";
-        return;
-      }
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(mensagem);
-        }
-        feedback.textContent = "Sugestão pronta! Cole no Discord de " + CONTATO_DISCORD + ".";
-      } catch {
-        feedback.textContent = "Selecione e copie o texto da prévia acima para enviar no Discord.";
-      }
-    });
-
-    document.getElementById("clear-sug-btn").addEventListener("click", () => {
-      document.getElementById("sug-autor").value = "";
-      document.getElementById("sug-topico").value = "";
-      document.getElementById("sug-texto").value = "";
-      document.getElementById("sug-feedback").textContent = "";
-      montarSugestao();
-    });
-
-    const copyDiscordBtn = document.getElementById("copy-discord-btn");
-    copyDiscordBtn.addEventListener("click", async () => {
-      const original = copyDiscordBtn.textContent;
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(CONTATO_DISCORD);
-          copyDiscordBtn.textContent = "Copiado: " + CONTATO_DISCORD;
-        } else {
-          copyDiscordBtn.textContent = "Discord: " + CONTATO_DISCORD;
-        }
-      } catch {
-        copyDiscordBtn.textContent = "Discord: " + CONTATO_DISCORD;
-      }
-      setTimeout(() => { copyDiscordBtn.textContent = original; }, 2400);
-    });
+    ligarBotaoCopiarDiscord("copy-discord-btn");
+    ligarBotaoCopiarDiscord("copy-discord-order-btn");
 
     renderHeaderAndTiers();
     renderStats();
     renderProjects();
-    renderLoggedSuggestions();
-    montarSugestao();
   </script>
 </body>
 </html>
