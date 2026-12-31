@@ -124,7 +124,7 @@
 
     .stats {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -633,7 +633,7 @@ itle {
         font-size: 1.55rem;
       }
       .stats {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: 8px;
       }
       .info-grid {
@@ -826,11 +826,13 @@ itle {
       const total = PROJETOS.length;
       const andamento = PROJETOS.filter(p => p.statusClasse === "andamento").length;
       const aguardando = PROJETOS.filter(p => p.statusClasse === "aguardando").length;
+      const concluidos = PROJETOS.filter(p => p.statusClasse === "concluido").length;
 
       document.getElementById("stats").innerHTML =
         '<div class="stat-card"><div class="value">' + total + '</div><div class="label">Projetos</div></div>' +
         '<div class="stat-card"><div class="value">' + andamento + '</div><div class="label">Em andamento</div></div>' +
-        '<div class="stat-card"><div class="value">' + aguardando + '</div><div class="label">Aguardando</div></div>';
+        '<div class="stat-card"><div class="value">' + aguardando + '</div><div class="label">Aguardando</div></div>' +
+        '<div class="stat-card"><div class="value">' + concluidos + '</div><div class="label">Concluídos</div></div>';
     }
 
     function renderProjects() {
