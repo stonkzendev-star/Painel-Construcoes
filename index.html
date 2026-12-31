@@ -6,19 +6,55 @@
   <title>Estúdio de Construções | Painel de Projetos • Deadmc</title>
   <style>
     :root {
-      --bg: #121316;
-      --surface: #191b20;
-      --surface-soft: #21242b;
-      --border: #2e323c;
-      --text: #f0f2f5;
-      --muted: #a1a8b3;
+      --bg: #090a0c;
+      --bg-grad-top: #181213;
+      --surface: #111317;
+      --surface-soft: #171a20;
+      --border: #252932;
+      --text: #f2f4f7;
+      --muted: #9ca3af;
       --accent: #e06c53;
       --accent-soft: rgba(224, 108, 83, 0.14);
       --sand: #d8c7a8;
       --sand-soft: rgba(216, 199, 168, 0.12);
       --green: #67a875;
       --green-soft: rgba(103, 168, 117, 0.14);
+      --logo-bg: #090a0c;
       --radius: 16px;
+    }
+
+    body[data-theme="mediano"] {
+      --bg: #171a21;
+      --bg-grad-top: #241e20;
+      --surface: #1f232c;
+      --surface-soft: #272c37;
+      --border: #363d4c;
+      --text: #eef1f5;
+      --muted: #a6b0bf;
+      --accent: #e06c53;
+      --accent-soft: rgba(224, 108, 83, 0.15);
+      --sand: #decba8;
+      --sand-soft: rgba(222, 203, 168, 0.13);
+      --green: #6cb07a;
+      --green-soft: rgba(108, 176, 122, 0.15);
+      --logo-bg: #14171d;
+    }
+
+    body[data-theme="claro"] {
+      --bg: #f4f5f7;
+      --bg-grad-top: #ece7e6;
+      --surface: #ffffff;
+      --surface-soft: #f7f8fa;
+      --border: #dfe3ea;
+      --text: #16181d;
+      --muted: #5c6472;
+      --accent: #c8523a;
+      --accent-soft: rgba(200, 82, 58, 0.12);
+      --sand: #8c6d3f;
+      --sand-soft: rgba(140, 109, 63, 0.12);
+      --green: #3b7d4b;
+      --green-soft: rgba(59, 125, 75, 0.12);
+      --logo-bg: #121316;
     }
 
     * {
@@ -29,11 +65,12 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: linear-gradient(180deg, #1f191a 0%, var(--bg) 360px);
+      background: linear-gradient(180deg, var(--bg-grad-top) 0%, var(--bg) 360px);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.55;
       padding: 28px 16px 56px;
+      transition: background 0.25s ease, color 0.2s ease;
     }
 
     .container {
@@ -68,6 +105,13 @@
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 14px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand-group {
@@ -108,12 +152,32 @@
       border-radius: 6px;
       object-fit: cover;
       display: block;
-      background: #0d0e11;
+      background: var(--logo-bg);
     }
 
     .update-pill {
       font-size: 0.82rem;
       color: var(--muted);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     header h1 {
@@ -622,7 +686,7 @@ itle {
     }
   </style>
 </head>
-<body>
+<body data-theme="escuro">
   <div class="container">
     <header>
       <div class="topbar">
@@ -633,7 +697,13 @@ itle {
             <span id="server-name-label">Construções no Deadmc</span>
           </span>
         </div>
-        <span class="update-pill">Atualizado em <strong id="last-update"></strong></span>
+        <div class="topbar-right">
+          <span class="update-pill">Atualizado em <strong id="last-update"></strong></span>
+          <button class="theme-btn" id="theme-toggle-btn" type="button" title="Alternar tema">
+            <span id="theme-icon" aria-hidden="true">🌙</span>
+            <span id="theme-label">Escuro</span>
+          </button>
+        </div>
       </div>
       <h1>Painel de Acompanhamento de Projetos</h1>
       <p id="brand-subtitle">
@@ -773,8 +843,33 @@ itle {
     ];
 
     const ETAPAS = ["Briefing", "Materiais", "Estrutura", "Acabamento", "Entrega"];
+    const TEMAS = [
+      { id: "escuro", label: "Escuro", icon: "🌙" },
+      { id: "mediano", label: "Mediano", icon: "🌗" },
+      { id: "claro", label: "Claro", icon: "☀️" }
+    ];
+    const THEME_STORAGE_KEY = "painel_deadmc_tema";
+
     let filtroAtivo = "todos";
     let termoBusca = "";
+    let indiceTema = 0;
+
+    function aplicarTema(temaId) {
+      const idx = TEMAS.findIndex(t => t.id === temaId);
+      indiceTema = idx >= 0 ? idx : 0;
+      const atual = TEMAS[indiceTema];
+      document.body.setAttribute("data-theme", atual.id);
+      document.getElementById("theme-icon").textContent = atual.icon;
+      document.getElementById("theme-label").textContent = atual.label;
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, atual.id);
+      } catch {}
+    }
+
+    document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+      const proximo = TEMAS[(indiceTema + 1) % TEMAS.length];
+      aplicarTema(proximo.id);
+    });
 
     function renderHeaderAndTiers() {
       document.getElementById("brand-name").textContent = NOME_ESTUDIO;
@@ -901,6 +996,12 @@ itle {
     ligarBotaoCopiarDiscord("copy-discord-btn");
     ligarBotaoCopiarDiscord("copy-discord-order-btn");
 
+    let temaSalvo = "escuro";
+    try {
+      temaSalvo = localStorage.getItem(THEME_STORAGE_KEY) || "escuro";
+    } catch {}
+
+    aplicarTema(temaSalvo);
     renderHeaderAndTiers();
     renderStats();
     renderProjects();
