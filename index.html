@@ -249,13 +249,197 @@
       margin-bottom: 18px;
     }
 
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
     .section-title {
       font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--muted);
       font-weight: 700;
-      margin-bottom: 12px;
+    }
+
+    .section-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .showcase-stage {
+      position: relative;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .showcase-slide {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      align-items: stretch;
+    }
+
+    .showcase-media {
+      position: relative;
+      min-height: 220px;
+      max-height: 300px;
+      background: #0d0f13;
+      overflow: hidden;
+    }
+
+    .showcase-img {
+      width: 100%;
+      height: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .showcase-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .showcase-top-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .showcase-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .showcase-client {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .showcase-desc {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .showcase-meta {
+      font-size: 0.8rem;
+      color: var(--sand);
+      font-weight: 600;
+    }
+
+    .showcase-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      flex-wrap: wrap;
+    }
+
+    .showcase-arrows {
+      display: flex;
+      gap: 6px;
+    }
+
+    .carousel-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .carousel-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .showcase-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .showcase-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      border: none;
+      background: var(--border);
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.2s ease;
+    }
+
+    .showcase-dot.active {
+      width: 20px;
+      background: var(--accent);
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      background: var(--surface-soft);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(224, 108, 83, 0.35);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
     }
 
     .highlights-grid,
@@ -743,6 +927,13 @@ itle {
     }
 
     @media (max-width: 720px) {
+      .showcase-slide {
+        grid-template-columns: 1fr;
+      }
+      .showcase-media,
+      .showcase-img {
+        max-height: 210px;
+      }
       .highlights-grid,
       .tiers {
         grid-template-columns: 1fr;
@@ -802,58 +993,80 @@ itle {
 
     <section class="stats" id="stats"></section>
 
-    <section class="section-box">
-      <div class="section-title">Como funciona o atendimento</div>
-      <div class="highlights-grid" id="highlights"></div>
-    </section>
-
-    <section class="section-box">
-      <div class="section-title">Níveis de serviço</div>
-      <div class="tiers" id="tiers"></div>
-    </section>
-
-    <div class="controls-row">
-      <div class="filters" id="filters">
-        <button class="filter-btn active" data-filter="todos">Todos</button>
-        <button class="filter-btn" data-filter="andamento">Em andamento</button>
-        <button class="filter-btn" data-filter="aguardando">Aguardando</button>
-        <button class="filter-btn" data-filter="concluido">Concluídos</button>
+    <section class="section-box" id="showcase-section">
+      <div class="section-header-row">
+        <div class="section-title">Vitrine de finalizados</div>
+        <span class="section-sub" id="showcase-status-label">Troca automática a cada 5s</span>
       </div>
-      <input
-        class="search-input"
-        id="search-input"
-        type="search"
-        placeholder="Buscar por projeto ou cliente..."
-        aria-label="Buscar por projeto ou cliente"
-      />
+      <div class="showcase-stage" id="showcase-stage"></div>
+    </section>
+
+    <nav class="nav-tabs" aria-label="Seções do painel">
+      <button class="tab-btn active" data-tab="projetos" type="button">Projetos</button>
+      <button class="tab-btn" data-tab="atendimento" type="button">Níveis & Atendimento</button>
+      <button class="tab-btn" data-tab="pedidos" type="button">Fazer pedido</button>
+      <button class="tab-btn" data-tab="faq" type="button">FAQ</button>
+    </nav>
+
+    <div class="tab-panel active" id="tab-projetos">
+      <div class="controls-row">
+        <div class="filters" id="filters">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="andamento">Em andamento</button>
+          <button class="filter-btn" data-filter="aguardando">Aguardando</button>
+          <button class="filter-btn" data-filter="concluido">Concluídos</button>
+        </div>
+        <input
+          class="search-input"
+          id="search-input"
+          type="search"
+          placeholder="Buscar por projeto ou cliente..."
+          aria-label="Buscar por projeto ou cliente"
+        />
+      </div>
+      <main class="projects" id="projects"></main>
     </div>
 
-    <main class="projects" id="projects"></main>
+    <div class="tab-panel" id="tab-atendimento">
+      <section class="section-box">
+        <div class="section-title">Como funciona o atendimento</div>
+        <div class="highlights-grid" id="highlights"></div>
+      </section>
 
-    <section class="section-box" id="orders-section">
-      <div class="section-title">Pedidos de construção</div>
-      <div class="order-box">
-        <p class="order-desc">
-          Quer solicitar uma construção dentro do Deadmc? Preencha o formulário rápido no Google Formulários com as dimensões, estilo e nível desejado. Depois eu entro em contato pelo Discord para confirmar os detalhes.
-        </p>
-        <div class="order-actions">
-          <a
-            class="primary-link-btn"
-            id="order-form-link"
-            href="https://docs.google.com/forms/d/e/1FAIpQLSdT98cralvswzvexZHPU0Ouo_SYySYThUel40-BzBATsYoeIA/viewform"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Abrir formulário de pedido</a>
-          <button class="action-btn" id="copy-discord-order-btn" type="button">Copiar Discord</button>
+      <section class="section-box">
+        <div class="section-title">Níveis de serviço</div>
+        <div class="tiers" id="tiers"></div>
+      </section>
+    </div>
+
+    <div class="tab-panel" id="tab-pedidos">
+      <section class="section-box" id="orders-section">
+        <div class="section-title">Pedidos de construção</div>
+        <div class="order-box">
+          <p class="order-desc">
+            Quer solicitar uma construção dentro do Deadmc? Preencha o formulário rápido no Google Formulários com as dimensões, estilo e nível desejado. Depois eu entro em contato pelo Discord para confirmar os detalhes.
+          </p>
+          <div class="order-actions">
+            <a
+              class="primary-link-btn"
+              id="order-form-link"
+              href="https://docs.google.com/forms/d/e/1FAIpQLSdT98cralvswzvexZHPU0Ouo_SYySYThUel40-BzBATsYoeIA/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Abrir formulário de pedido</a>
+            <button class="action-btn" id="copy-discord-order-btn" type="button">Copiar Discord</button>
+          </div>
+          <span class="order-note">O formulário abre em uma nova aba. Não envie informações pessoais como endereço, telefone ou senhas.</span>
         </div>
-        <span class="order-note">O formulário abre em uma nova aba. Não envie informações pessoais como endereço, telefone ou senhas.</span>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <section class="section-box" id="faq-section">
-      <div class="section-title">Perguntas frequentes</div>
-      <div class="faq-list" id="faq-list"></div>
-    </section>
+    <div class="tab-panel" id="tab-faq">
+      <section class="section-box" id="faq-section">
+        <div class="section-title">Perguntas frequentes</div>
+        <div class="faq-list" id="faq-list"></div>
+      </section>
+    </div>
 
     <footer>
       <span id="footer-contact">Construções realizadas no Deadmc, com atualizações registradas por etapa no painel e alinhadas no Discord.</span>
@@ -871,6 +1084,7 @@ itle {
       "Construções feitas no servidor Deadmc, com acompanhamento claro por etapa: veja o nível do projeto, status, próximo marco, checklist de entregas e previsão de conclusão.";
     const TEXTO_RODAPE = "Construções realizadas no Deadmc, com atualizações registradas por etapa no painel e alinhadas no Discord.";
     const ULTIMA_ATUALIZACAO = "31/12/2026";
+    const INTERVALO_ROLETA_MS = 5000;
 
     const DESTAQUES_ATENDIMENTO = [
       {
@@ -908,7 +1122,7 @@ itle {
     const FAQ_ITENS = [
       {
         pergunta: "Como posso fazer um pedido de construção?",
-        resposta: "Clique em 'Abrir formulário de pedido' na seção de pedidos, preencha as informações da obra e aguarde o contato pelo Discord (stonkzen_ty) para alinhar os detalhes."
+        resposta: "Abra a aba 'Fazer pedido', clique em 'Abrir formulário de pedido', preencha as informações da obra e aguarde o contato pelo Discord (stonkzen_ty) para alinhar os detalhes."
       },
       {
         pergunta: "Como funciona o prazo e o schematic?",
@@ -918,6 +1132,11 @@ itle {
         pergunta: "Onde tiro dúvidas ou acompanho minha obra?",
         resposta: "Você pode conferir o andamento direto neste painel e chamar em stonkzen_ty no Discord para falar sobre o seu pedido."
       }
+    ];
+
+    const FOTOS_ROLETA_FINALIZADOS = [
+      "Screenshot_20261231-040256.png",
+      "Screenshot_20261230-235934~2.jpg"
     ];
 
     const PROJETOS = [
@@ -944,6 +1163,30 @@ itle {
         materiais: "Concreto/lã, stone bricks, shroomlight e obsidianas",
         criterioConclusao: "Estrutura completa, iluminação e acabamento finalizados e validação com o cliente.",
         observacoes: "Projeto concluído com registro visual da entrega."
+      },
+      {
+        titulo: "Base do Evento de Natal",
+        cliente: "Evento Deadmc",
+        modo: "Deadmc • Evento de Natal",
+        nivel: "Nível 3 • Sob Medida",
+        statusTexto: "Concluído",
+        statusClasse: "concluido",
+        progresso: 100,
+        etapaAtual: 4,
+        imagem: "Screenshot_20261231-040256.png",
+        proximoPasso: "Construção temática concluída para o evento de Natal.",
+        checklist: [
+          { feito: true, texto: "Planejamento temático de Natal e integração com área nevada" },
+          { feito: true, texto: "Construção da fachada principal, bengalas doces e detalhes no telhado" },
+          { feito: true, texto: "Iluminação interna e composição com pinheiros nevados e boneco de neve" },
+          { feito: true, texto: "Finalização visual e pronta para exibição na vitrine" }
+        ],
+        dimensoes: "Base temática de evento (área externa nevada)",
+        prazo: "Concluída para o evento de Natal",
+        inicio: "Concluída em 31/12/2026",
+        materiais: "Madeira, neve, blocos festivos vermelho/branco, iluminação quente e pinheiros",
+        criterioConclusao: "Fachada, detalhes temáticos e entorno nevado finalizados.",
+        observacoes: "Base criada para o evento de Natal do servidor e adicionada à vitrine de finalizados."
       },
       {
         titulo: "Base do Estrelato (BatCaverna)",
@@ -981,6 +1224,115 @@ itle {
     let filtroAtivo = "todos";
     let termoBusca = "";
     let indiceTema = 0;
+    let indiceVitrine = 0;
+    let timerVitrine = null;
+    let vitrinePausada = false;
+
+    function obterFinalizadosRoleta() {
+      return PROJETOS.filter(
+        p => p.statusClasse === "concluido" && FOTOS_ROLETA_FINALIZADOS.includes(p.imagem)
+      );
+    }
+
+    function renderShowcase() {
+      const stage = document.getElementById("showcase-stage");
+      const statusLabel = document.getElementById("showcase-status-label");
+      const itens = obterFinalizadosRoleta();
+
+      if (!itens.length) {
+        stage.innerHTML =
+          '<div style="padding: 18px; color: var(--muted); font-size: 0.88rem;">Nenhum projeto finalizado na roleta no momento.</div>';
+        statusLabel.textContent = "";
+        return;
+      }
+
+      if (indiceVitrine >= itens.length) indiceVitrine = 0;
+      if (indiceVitrine < 0) indiceVitrine = itens.length - 1;
+
+      const atual = itens[indiceVitrine];
+      const dotsHtml = itens.map((_, idx) =>
+        '<button class="showcase-dot ' + (idx === indiceVitrine ? "active" : "") + '" data-dot="' + idx + '" type="button" aria-label="Ver finalizado ' + (idx + 1) + '"></button>'
+      ).join("");
+
+      stage.innerHTML =
+        '<div class="showcase-slide">' +
+          '<div class="showcase-media">' +
+            '<img class="showcase-img" src="' + atual.imagem + '" alt="Foto da construção finalizada ' + atual.titulo + '" />' +
+          "</div>" +
+          '<div class="showcase-body">' +
+            "<div>" +
+              '<div class="showcase-top-badges">' +
+                '<span class="status concluido">' + atual.statusTexto + "</span>" +
+                (atual.modo ? '<span class="mode-badge">' + atual.modo + "</span>" : "") +
+              "</div>" +
+              '<h2 class="showcase-title">' + atual.titulo + "</h2>" +
+              '<div class="showcase-client">Cliente: ' + atual.cliente + " • " + atual.nivel + "</div>" +
+              '<p class="showcase-desc">' + atual.observacoes + "</p>" +
+            "</div>" +
+            '<div class="showcase-meta">Dimensões: ' + atual.dimensoes + "</div>" +
+          "</div>" +
+        "</div>" +
+        '<div class="showcase-controls">' +
+          '<div class="showcase-arrows">' +
+            '<button class="carousel-btn" id="prev-showcase-btn" type="button" aria-label="Projeto finalizado anterior">‹</button>' +
+            '<button class="carousel-btn" id="next-showcase-btn" type="button" aria-label="Próximo projeto finalizado">›</button>' +
+          "</div>" +
+          '<div class="showcase-dots">' + dotsHtml + "</div>" +
+        "</div>";
+
+      statusLabel.textContent =
+        (indiceVitrine + 1) + "/" + itens.length + (vitrinePausada ? " • Pausado" : " • Auto 5s");
+
+      document.getElementById("prev-showcase-btn").addEventListener("click", () => {
+        indiceVitrine = (indiceVitrine - 1 + itens.length) % itens.length;
+        renderShowcase();
+        reiniciarTimerVitrine();
+      });
+
+      document.getElementById("next-showcase-btn").addEventListener("click", () => {
+        indiceVitrine = (indiceVitrine + 1) % itens.length;
+        renderShowcase();
+        reiniciarTimerVitrine();
+      });
+
+      stage.querySelectorAll(".showcase-dot").forEach(dot => {
+        dot.addEventListener("click", () => {
+          indiceVitrine = Number(dot.dataset.dot) || 0;
+          renderShowcase();
+          reiniciarTimerVitrine();
+        });
+      });
+    }
+
+    function iniciarTimerVitrine() {
+      if (timerVitrine) clearInterval(timerVitrine);
+      const itens = obterFinalizadosRoleta();
+      if (itens.length <= 1) return;
+      timerVitrine = setInterval(() => {
+        if (!vitrinePausada) {
+          indiceVitrine = (indiceVitrine + 1) % itens.length;
+          renderShowcase();
+        }
+      }, INTERVALO_ROLETA_MS);
+    }
+
+    function reiniciarTimerVitrine() {
+      iniciarTimerVitrine();
+    }
+
+    const showcaseSection = document.getElementById("showcase-section");
+    showcaseSection.addEventListener("mouseenter", () => {
+      vitrinePausada = true;
+      renderShowcase();
+    });
+    showcaseSection.addEventListener("mouseleave", () => {
+      vitrinePausada = false;
+      renderShowcase();
+    });
+    showcaseSection.addEventListener("touchstart", () => {
+      vitrinePausada = true;
+      renderShowcase();
+    }, { passive: true });
 
     function aplicarTema(temaId) {
       const idx = TEMAS.findIndex(t => t.id === temaId);
@@ -997,6 +1349,17 @@ itle {
     document.getElementById("theme-toggle-btn").addEventListener("click", () => {
       const proximo = TEMAS[(indiceTema + 1) % TEMAS.length];
       aplicarTema(proximo.id);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const alvo = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".tab-panel").forEach(panel => {
+          panel.classList.toggle("active", panel.id === "tab-" + alvo);
+        });
+      });
     });
 
     function renderHeaderAndSections() {
@@ -1151,6 +1514,8 @@ itle {
     aplicarTema(temaSalvo);
     renderHeaderAndSections();
     renderStats();
+    renderShowcase();
+    iniciarTimerVitrine();
     renderProjects();
   </script>
 </body>
