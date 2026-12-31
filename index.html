@@ -426,6 +426,21 @@
       border: 1px solid rgba(111, 194, 154, 0.32);
     }
 
+    .project-photo-wrap {
+      margin-bottom: 16px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+    }
+
+    .project-photo {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+    }
+
     .next-step-box {
       background: var(--surface-soft);
       border: 1px solid var(--border);
@@ -723,7 +738,7 @@ itle {
     const SUBTITULO_ESTUDIO =
       "Acompanhamento claro por etapa: veja o nível do projeto, status, próximo marco, checklist de entregas e previsão de conclusão.";
     const TEXTO_RODAPE = "Atualizações registradas por etapa no painel e alinhadas no canal oficial do Discord.";
-    const ULTIMA_ATUALIZACAO = "30/12/2026";
+    const ULTIMA_ATUALIZACAO = "31/12/2026";
 
     const NIVEIS_SERVICO = [
       {
@@ -745,23 +760,24 @@ itle {
         titulo: "Sala de Reuniões da Fug",
         cliente: "Clã Fug",
         nivel: "Nível 2 • Estruturado",
-        statusTexto: "Em andamento",
-        statusClasse: "andamento",
-        progresso: 55,
-        etapaAtual: 2,
-        proximoPasso: "Concluir o levantamento estrutural e avançar para acabamento interno e iluminação.",
+        statusTexto: "Concluído",
+        statusClasse: "concluido",
+        progresso: 100,
+        etapaAtual: 4,
+        imagem: "Screenshot_20261230-235934~2.jpg",
+        proximoPasso: "Obra concluída e entregue ao cliente.",
         checklist: [
           { feito: true, texto: "Definição de dimensões e lista de materiais" },
           { feito: true, texto: "Separação inicial de obsidianas e blocos base" },
-          { feito: false, texto: "Finalizar estrutura principal e iluminação com shroomlight" },
-          { feito: false, texto: "Acabamento de detalhes e entrega ao cliente" }
+          { feito: true, texto: "Finalizar estrutura principal e iluminação com shroomlight" },
+          { feito: true, texto: "Acabamento de detalhes e entrega ao cliente" }
         ],
         dimensoes: "69 × 43 × 69 blocos",
         prazo: "2 dias (29/12 a 30/12)",
         inicio: "29/12/26 às 17:00",
         materiais: "Concreto/lã, stone bricks, shroomlight e obsidianas",
         criterioConclusao: "Estrutura completa, iluminação e acabamento finalizados e validação com o cliente.",
-        observacoes: "Materiais principais mapeados e obsidianas já disponíveis para a execução."
+        observacoes: "Projeto concluído com registro visual da entrega."
       },
       {
         titulo: "Base do Estrelato (BatCaverna)",
@@ -771,7 +787,7 @@ itle {
         statusClasse: "aguardando",
         progresso: 20,
         etapaAtual: 0,
-        proximoPasso: "Confirmar a etapa inicial acordada ao entrar no servidor para montar o schematic e iniciar a obra.",
+        proximoPasso: "Construindo schematic (pausado para o Réveillon)",
         checklist: [
           { feito: true, texto: "Briefing inicial: paleta preto, amarelo e cinza e layout dos ambientes" },
           { feito: false, texto: "Confirmação inicial do cliente no servidor" },
@@ -849,12 +865,17 @@ itle {
           '<li><span class="' + (item.feito ? "check-done" : "check-pending") + '">' + (item.feito ? "✓" : "○") + "</span><span>" + item.texto + "</span></li>"
         ).join("");
 
+        const photoHtml = p.imagem
+          ? '<div class="project-photo-wrap"><img class="project-photo" src="' + p.imagem + '" alt="Foto do projeto ' + p.titulo + '" loading="lazy" /></div>'
+          : "";
+
         return (
           '<article class="card">' +
             '<div class="card-header">' +
               '<div><h2 class="project-title">' + p.titulo + '</h2><div class="client">Cliente: ' + p.cliente + "</div></div>" +
               '<div class="badges"><span class="level-badge">' + (p.nivel || "Nível 1") + '</span><span class="status ' + p.statusClasse + '">' + p.statusTexto + "</span></div>" +
             "</div>" +
+            photoHtml +
             '<div class="next-step-box"><span class="next-step-label">Próximo passo</span><span>' + p.proximoPasso + "</span></div>" +
             '<div class="progress-wrap"><div class="progress-top"><span>Progresso geral</span><strong>' + p.progresso + '%</strong></div><div class="progress-bar"><div class="progress-fill" style="width: ' + p.progresso + '%"></div></div></div>' +
             '<div class="steps">' + stepsHtml + "</div>" +
