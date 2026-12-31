@@ -405,24 +405,88 @@
       background: var(--accent);
     }
 
-    .nav-tabs {
+    .nav-bar {
+      position: relative;
+      margin-bottom: 18px;
+    }
+
+    .nav-trigger-row {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .nav-current-label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
+    }
+
+    .nav-current-pill {
+      font-size: 0.72rem;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(224, 108, 83, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .menu-toggle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 1.15rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .menu-toggle-btn:hover,
+    .menu-toggle-btn[aria-expanded="true"] {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .nav-drawer {
+      display: none;
+      margin-top: 8px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 8px;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-drawer.open {
+      display: flex;
     }
 
     .tab-btn {
+      width: 100%;
+      text-align: left;
       background: transparent;
       color: var(--muted);
       border: 1px solid transparent;
       border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 0.85rem;
+      padding: 10px 14px;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -1002,11 +1066,20 @@ itle {
       <div class="showcase-wrap" id="showcase-wrap"></div>
     </section>
 
-    <nav class="nav-tabs" aria-label="Seções do painel">
-      <button class="tab-btn active" data-tab="projetos" type="button">Projetos</button>
-      <button class="tab-btn" data-tab="atendimento" type="button">Níveis & Atendimento</button>
-      <button class="tab-btn" data-tab="pedidos" type="button">Fazer pedido</button>
-      <button class="tab-btn" data-tab="faq" type="button">FAQ</button>
+    <nav class="nav-bar" aria-label="Seções do painel">
+      <div class="nav-trigger-row">
+        <div class="nav-current-label">
+          <span>Seção:</span>
+          <span class="nav-current-pill" id="active-section-pill">Projetos</span>
+        </div>
+        <button class="menu-toggle-btn" id="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="nav-drawer" aria-label="Abrir menu de seções">☰</button>
+      </div>
+      <div class="nav-drawer" id="nav-drawer">
+        <button class="tab-btn active" data-tab="projetos" data-label="Projetos" type="button">Projetos</button>
+        <button class="tab-btn" data-tab="atendimento" data-label="Níveis & Atendimento" type="button">Níveis & Atendimento</button>
+        <button class="tab-btn" data-tab="pedidos" data-label="Fazer pedido" type="button">Fazer pedido</button>
+        <button class="tab-btn" data-tab="faq" data-label="FAQ" type="button">FAQ</button>
+      </div>
     </nav>
 
     <div class="tab-panel active" id="tab-projetos">
@@ -1123,7 +1196,7 @@ itle {
     const FAQ_ITENS = [
       {
         pergunta: "Como posso fazer um pedido de construção?",
-        resposta: "Abra a aba 'Fazer pedido', clique em 'Abrir formulário de pedido', preencha as informações da obra e aguarde o contato pelo Discord (stonkzen_ty) para alinhar os detalhes."
+        resposta: "Abra o menu de seções (☰), vá em 'Fazer pedido', clique em 'Abrir formulário de pedido', preencha as informações da obra e aguarde o contato pelo Discord (stonkzen_ty) para alinhar os detalhes."
       },
       {
         pergunta: "Como funciona o prazo e o schematic?",
@@ -1318,14 +1391,27 @@ itle {
       aplicarTema(proximo.id);
     });
 
+    const menuToggleBtn = document.getElementById("menu-toggle-btn");
+    const navDrawer = document.getElementById("nav-drawer");
+    const activeSectionPill = document.getElementById("active-section-pill");
+
+    menuToggleBtn.addEventListener("click", () => {
+      const aberto = navDrawer.classList.toggle("open");
+      menuToggleBtn.setAttribute("aria-expanded", String(aberto));
+    });
+
     document.querySelectorAll(".tab-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         const alvo = btn.dataset.tab;
+        const rotulo = btn.dataset.label || btn.textContent;
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
+        activeSectionPill.textContent = rotulo;
         document.querySelectorAll(".tab-panel").forEach(panel => {
           panel.classList.toggle("active", panel.id === "tab-" + alvo);
         });
+        navDrawer.classList.remove("open");
+        menuToggleBtn.setAttribute("aria-expanded", "false");
       });
     });
 
@@ -1342,7 +1428,7 @@ itle {
 
       document.getElementById("highlights").innerHTML = DESTAQUES_ATENDIMENTO.map(h =>
         '<div class="highlight-card">' +
-          '<div class="highlight-top"><span class="highlight-icon" aria-hidden="true">' + h.icone + '</span><div class="highlight-title">' + h.titulo + "</div></div>" +
+              '<div class="highlight-top"><span class="highlight-icon" aria-hidden="true">' + h.icone + '</span><div class="highlight-title">' + h.titulo + "</div></div>" +
           '<div class="highlight-desc">' + h.descricao + "</div>" +
         "</div>"
       ).join("");
